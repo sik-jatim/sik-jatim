@@ -7635,3 +7635,61 @@ body.mode-gelap .hero p.tagline-sikjatim {
     -webkit-text-fill-color: #F2CC8F !important;
     font-weight: 700 !important;
 }
+
+/* =================================
+   FOOTER PROFIL PENGEMBANG
+================================= */
+
+.footer-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 24px;
+    background: #183650;
+    border: 1px solid #D6A84B;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.footer-profile-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #D6A84B;
+    color: #102A43;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.footer-profile-info h3 {
+    color: #FFFFFF;
+    margin: 0 0 7px;
+    font-size: 17px;
+}
+
+.footer-profile-info p {
+    color: #D5E3EA;
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.footer-profile-info .footer-about {
+    margin-top: 12px;
+    line-height: 1.7;
+    max-width: 480px;
+}
+
+@media (max-width: 600px) {
+    .footer-profile {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+}
