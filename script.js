@@ -95,6 +95,97 @@ function dataBerdasarkanFilter() {
         };
     });
 }
+
+// FUNGSI TAMPILAN PERINGKAT WILAYAH
+function renderPeringkatWilayah(dataPeringkat) {
+
+    const daftar = document.getElementById("daftarPeringkat");
+
+    if (!daftar) return;
+
+    const peringkat = [...dataPeringkat]
+        .filter(item => item.total > 0)
+        .sort((a, b) => b.total - a.total)
+        .slice(0, 5);
+
+    if (peringkat.length === 0) {
+        daftar.innerHTML = `
+            <p class="ranking-empty">
+                Belum ada data kejadian bencana.
+            </p>
+        `;
+        return;
+    }
+
+    const totalMaksimal = peringkat[0].total;
+
+    const podium = peringkat.slice(0, 3);
+    const lainnya = peringkat.slice(3);
+
+    daftar.innerHTML = `
+        <div class="ranking-podium">
+
+            ${podium.map((item, i) => `
+                <div class="podium-card podium-rank-${i + 1}">
+
+                    <div class="podium-medal">
+                        ${["🥇", "🥈", "🥉"][i]}
+                    </div>
+
+                    <span class="podium-label">
+                        PERINGKAT ${i + 1}
+                    </span>
+
+                    <h3>${item.nama}</h3>
+
+                    <strong class="podium-total">
+                        ${item.total.toLocaleString("id-ID")}
+                    </strong>
+
+                    <span class="podium-unit">
+                        kejadian
+                    </span>
+
+                </div>
+            `).join("")}
+
+        </div>
+
+        ${lainnya.length > 0 ? `
+            <div class="ranking-lainnya">
+
+                <h3>Wilayah Berikutnya</h3>
+
+                ${lainnya.map((item, i) => `
+                    <div class="ranking-item">
+
+                        <div class="ranking-nomor">
+                            ${i + 4}
+                        </div>
+
+                        <div class="ranking-detail">
+                            <strong>${item.nama}</strong>
+
+                            <div class="ranking-progress">
+                                <div
+                                    class="ranking-progress-bar"
+                                    style="width: ${(item.total / totalMaksimal) * 100}%">
+                                </div>
+                            </div>
+                        </div>
+
+                        <strong class="ranking-jumlah">
+                            ${item.total.toLocaleString("id-ID")}
+                        </strong>
+
+                    </div>
+                `).join("")}
+
+            </div>
+        ` : ""}
+    `;
+}
+
 // STATISTIK UTAMA BERDASARKAN FILTER
 const dataAktif = dataBerdasarkanFilter();
 
@@ -331,24 +422,8 @@ window.jenisTerpilihPeta = jenisTerpilih;
                 `).join("");
         }
 
-        // PERBARUI PERINGKAT 5 WILAYAH
-        const peringkatFilter = [...dataFilter]
-            .filter(item => item.total > 0)
-            .sort((a, b) => b.total - a.total)
-            .slice(0, 5);
-
-        const daftarFilter =
-            document.getElementById("daftarPeringkat");
-
-        if (daftarFilter) {
-            daftarFilter.innerHTML = peringkatFilter.map((item, i) => `
-                <li>
-                    <strong>${i + 1}. ${item.nama}</strong>
-                    - ${item.total} kejadian
-                </li>
-            `).join("");
-        }
-
+        // PERBARUI PERINGKAT WILAYAH BERDASARKAN FILTER
+renderPeringkatWilayah(dataFilter);
  
 
         // PERBARUI GRAFIK 10 WILAYAH
@@ -381,7 +456,7 @@ window.jenisTerpilihPeta = jenisTerpilih;
         }
 
         // PERBARUI PETA
-        tampilkanPeta(dataFilter);
+    // tampilkanPeta(dataFilter);
 
     });
 }
@@ -393,22 +468,8 @@ window.jenisTerpilihPeta = jenisTerpilih;
 }
 
 
-// PERINGKAT 5 WILAYAH TERTINGGI BERDASARKAN FILTER
-const peringkat = [...dataBerdasarkanFilter()]
-    .filter(item => item.total > 0)
-    .sort((a, b) => b.total - a.total)
-    .slice(0, 5);
-
-            const daftar = document.getElementById("daftarPeringkat");
-
-            if (daftar) {
-                daftar.innerHTML = peringkat.map((item, i) => `
-                    <li>
-                        <strong>${i + 1}. ${item.nama}</strong>
-                        - ${item.total} kejadian
-                    </li>
-                `).join("");
-            }
+// TAMPILKAN PERINGKAT WILAYAH SAAT HALAMAN DIBUKA
+renderPeringkatWilayah(dataBerdasarkanFilter());
 
  
 
@@ -515,12 +576,17 @@ if (chartKomposisi) {
         data: {
             labels: wilayahKomposisi.map(item => item.nama),
             datasets: jenis.map((item, index) => {
-                const warna = [
-                    "#167D8D", "#D5AD55", "#E07A5F",
-                    "#81B29A", "#6D597A", "#F2CC8F",
-                    "#3D5A80", "#98C1D9", "#9B5DE5"
-                ];
-
+              const warna = [
+    "#00F5FF", // Banjir - Neon Cyan
+    "#FFE600", // Cuaca ekstrem - Neon Yellow
+    "#FF1744", // Erupsi - Neon Red
+    "#00FF85", // Gelombang - Neon Green
+    "#D500F9", // Gempabumi - Neon Purple
+    "#FF9100", // Kebakaran - Neon Orange
+    "#2979FF", // Kekeringan - Electric Blue
+    "#C6FF00", // Tanah longsor - Neon Lime
+    "#FF00C8"  // Tsunami - Neon Pink
+];
                 return {
                     label: item.nama,
                     data: wilayahKomposisi.map(wilayah => {
@@ -558,161 +624,316 @@ if (chartKomposisi) {
 
 
     // PETA ILUSTRASI PERSEBARAN BENCANA JAWA TIMUR
-    function tampilkanPeta(dataWilayah) {
-
-        // MENYIMPAN DATA UNTUK INFORMASI POPUP
-        window.dataWilayahPeta = dataWilayah;
-
-
-        const wadah = document.getElementById("petaBencana");
-
-        if (!wadah) return;
-
-        const lokasi = dataWilayah.filter(item =>
-            Number.isFinite(item.latitude) &&
-            Number.isFinite(item.longitude) &&
-            item.latitude !== 0 &&
-            item.longitude !== 0
-        );
-
-        if (lokasi.length === 0) {
-            wadah.innerHTML = "Koordinat wilayah tidak tersedia.";
-            return;
-        }
-
-        const minLat = Math.min(...lokasi.map(x => x.latitude));
-        const maxLat = Math.max(...lokasi.map(x => x.latitude));
-        const minLon = Math.min(...lokasi.map(x => x.longitude));
-        const maxLon = Math.max(...lokasi.map(x => x.longitude));
-
-        const titik = lokasi.map(item => ({
-            ...item,
-            x: 40 + ((item.longitude - minLon) /
-                (maxLon - minLon || 1)) * 620,
-            y: 40 + ((maxLat - item.latitude) /
-                (maxLat - minLat || 1)) * 300
-        }));
-
-        wadah.innerHTML = `
-            <div class="peta-ilustrasi">
-                <h3>PETA JAWA TIMUR</h3>
-                <p>Persebaran Kebencanaan Tahun 2024</p>
+    
+// ==========================================
+// PETA GIS INTERAKTIF SIK-JATIM
+// ==========================================
 
 
-<div class="statistik-peta">
-
-    <div class="statistik-card total">
-        <small>Total Wilayah</small>
-        <h2>${dataWilayah.length}</h2>
-    </div>
-
-    <div class="statistik-card rendah">
-        <small>Kategori Rendah</small>
-        <h2>${dataWilayah.filter(x => x.total < 10).length}</h2>
-    </div>
-
-    <div class="statistik-card sedang">
-        <small>Kategori Sedang</small>
-        <h2>${dataWilayah.filter(x => x.total >= 10 && x.total < 20).length}</h2>
-    </div>
-
-    <div class="statistik-card tinggi">
-        <small>Kategori Tinggi</small>
-        <h2>${dataWilayah.filter(x => x.total >= 20).length}</h2>
-    </div>
-
-</div>
+var petaGIS;
+var layerWilayahGIS;
+var dataBatasJatimGIS;
+var dataWilayahAktifGIS;
 
 
-    <div id="infoPeta" style="
-        display:none;
-        background:white;
-        border:2px solid #168aad;
-        border-radius:10px;
-        padding:15px;
-        margin:15px 0;
-        text-align:left;
-    ">
-        <button onclick="document.getElementById('infoPeta').style.display='none'"
-                style="float:right;cursor:pointer;">
-            Tutup ✕
-        </button>
+// Menyamakan penulisan nama kabupaten/kota
+function normalisasiNamaWilayahGIS(nama) {
+    return String(nama || "")
+        .toUpperCase()
+        .replace(/\bKABUPATEN\b/g, "")
+        .replace(/\bKAB\.\b/g, "")
+        .replace(/\bKOTA\b/g, "")
+        .replace(/[^A-Z0-9]/g, "")
+        .trim();
+}
 
-        <h3 id="namaWilayahPeta">Nama Wilayah</h3>
-        <p id="jumlahBencanaPeta">Jumlah Bencana</p>
-        <p id="kategoriBencanaPeta">Kategori</p>
+// Mencari data CSV berdasarkan nama wilayah
+function cariDataWilayahGIS(nama) {
+    const namaNormal = normalisasiNamaWilayahGIS(nama);
 
-    <div id="rincianBencanaPeta" style="
-        margin-top:15px;
-        padding-top:10px;
-        border-top:1px solid #ddd;
-    ">
-        <h4>Rincian Jenis Bencana</h4>
-    </div>
+    return dataWilayahAktifGIS.find(item =>
+        normalisasiNamaWilayahGIS(item.nama) === namaNormal
+    );
+}
 
-    </div>
+// Menghitung jumlah kejadian sesuai pilihan filter
+function hitungKejadianGIS(wilayah, jenis) {
+    if (!wilayah) return null;
 
-                <svg viewBox="0 0 700 390"
-                    style="width:100%;height:auto;background:#eaf5fa;border-radius:10px;">
+    if (jenis === "total") {
+        return Number(wilayah.total) || 0;
+    }
 
-                    <path d="M45 170 L95 145 L145 155 L195 130
-                        L245 145 L295 120 L345 145 L395 125
-                        L445 145 L495 125 L545 145 L595 130
-                        L650 160 L635 195 L590 215 L545 220
-                        L500 245 L450 250 L400 275 L350 280
-                        L300 265 L250 285 L200 260 L150 275
-                        L105 240 L65 230 Z"
-                        fill="#cce8f3"
-                        stroke="#168aad"
-                        stroke-width="3"/>
+    const rincian = (wilayah.rincian || []).find(item =>
+        item.nama.trim().toUpperCase() === jenis.trim().toUpperCase()
+    );
 
-                    ${titik.map(item => {
-                        const warna = item.total >= 20
-                            ? "#dc2626"
-                            : item.total >= 10
-                            ? "#f59e0b"
-                            : "#168aad";
+    return rincian ? Number(rincian.jumlah) || 0 : 0;
+}
 
-                    return `
-        <g onclick="tampilkanInfoPeta('${item.nama}', ${item.total})"
-    style="cursor:pointer">
+// Menentukan warna berdasarkan jumlah kejadian
+function warnaKategoriGIS(jumlah) {
+    if (jumlah === null) return "#94A3B8";
+    if (jumlah >= 20) return "#DC2626";
+    if (jumlah >= 10) return "#FACC15";
+    return "#168AAD";
+}
 
-        <circle
-            cx="${item.x}"
-            cy="${item.y}"
-            r="7"
-            fill="${warna}"
-            stroke="white"
-            stroke-width="2"
-        />
+// Mengamankan teks untuk ditampilkan
+function amanTeksGIS(teks) {
+    return String(teks ?? "").replace(/[&<>"']/g, karakter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[karakter]);
+}
 
-       <text
-    class="label-peta"
-    x="${item.x + 10}"
-    y="${item.y - 8}"
-    font-size="11"
-    font-weight="bold">
-    ${item.nama}
-</text>
-        <title>${item.nama}: ${item.total} kejadian</title>
-    </g>
-    `;
-                    }).join("")}
-                </svg>
-
-                <div class="legenda-peta">
-                    <span><i style="background:#168aad"></i> Rendah</span>
-                    <span><i style="background:#f59e0b"></i> Sedang</span>
-                    <span><i style="background:#dc2626"></i> Tinggi</span>
-                </div>
-
-                <p class="info-koordinat">
-                    ${lokasi.length} dari ${dataWilayah.length} wilayah memiliki koordinat valid.
-                </p>
+// Membuat informasi popup wilayah
+function isiPopupGIS(nama, wilayah, jenis, jumlah) {
+    if (!wilayah) {
+        return `
+            <div class="popup-gis">
+                <h3>${amanTeksGIS(nama)}</h3>
+                <p>Data kejadian tidak ditemukan dalam dataset SIK-JATIM.</p>
             </div>
         `;
     }
-tampilkanPeta(dataBerdasarkanFilter());
+
+    const kategori = jumlah >= 20
+        ? "Tinggi"
+        : jumlah >= 10
+        ? "Sedang"
+        : "Rendah";
+
+    const rincian = jenis === "total"
+        ? (wilayah.rincian || []).map(item => `
+            <li>
+                ${amanTeksGIS(item.nama)}:
+                <strong>${Number(item.jumlah) || 0}</strong>
+            </li>
+        `).join("")
+        : "";
+
+    return `
+        <div class="popup-gis">
+            <h3>${amanTeksGIS(nama)}</h3>
+            <p>Jumlah kejadian:
+                <strong>${jumlah}</strong>
+            </p>
+            <p>Kategori:
+                <strong>${kategori}</strong>
+            </p>
+            ${
+                jenis === "total"
+                ? `<hr><strong>Rincian Jenis Bencana</strong><ul>${rincian}</ul>`
+                : `<p>Jenis bencana: ${amanTeksGIS(jenis)}</p>`
+            }
+        </div>
+    `;
+}
+
+// Memperbarui warna seluruh wilayah
+function perbaruiTampilanGIS() {
+    if (!layerWilayahGIS) return;
+
+    const pilihan = document.getElementById("filterPetaBencana");
+    const jenis = pilihan ? pilihan.value : "total";
+
+    layerWilayahGIS.eachLayer(layer => {
+        const properti = layer.feature.properties || {};
+        const nama = properti.WADMKK || properti.NAMOBJ || "Wilayah";
+        const wilayah = cariDataWilayahGIS(nama);
+        const jumlah = hitungKejadianGIS(wilayah, jenis);
+
+        layer.setStyle({
+            fillColor: warnaKategoriGIS(jumlah),
+            weight: 1.5,
+            color: "#FFFFFF",
+            opacity: 1,
+            fillOpacity: jumlah === null ? 0.35 : 0.78
+        });
+
+        layer.setPopupContent(
+            isiPopupGIS(nama, wilayah, jenis, jumlah)
+        );
+    });
+}
+
+// Fungsi utama peta GIS
+async function tampilkanPeta(dataWilayah) {
+
+    window.dataWilayahPeta = dataWilayah;
+    dataWilayahAktifGIS = dataWilayah;
+
+    const wadah = document.getElementById("petaBencana");
+
+    if (!wadah) return;
+
+    if (typeof L === "undefined") {
+        wadah.innerHTML =
+            "Leaflet belum berhasil dimuat. Periksa koneksi internet.";
+        return;
+    }
+
+    wadah.innerHTML = "Memuat batas wilayah GIS Jawa Timur...";
+
+    try {
+
+        // Mengambil GeoJSON batas kabupaten/kota dari BIG
+        if (!dataBatasJatimGIS) {
+
+           
+
+const parameter = new URLSearchParams({
+    where: "wadmpr='Jawa Timur'",
+    outFields: "*",
+    returnGeometry: "true",
+    outSR: "4326",
+    f: "geojson"
+});
+const alamatBIG =
+    "https://geoservices.big.go.id/rbi/rest/services/" +
+    "BATASWILAYAH/BATAS_WILAYAH/MapServer/13/query";
+const respons = await fetch(
+    alamatBIG + "?" + parameter.toString()
+);
+
+
+            if (!respons.ok) {
+                throw new Error("Layanan batas wilayah BIG tidak merespons.");
+            }
+
+            const geojson = await respons.json();
+
+            if (!geojson.features || geojson.features.length === 0) {
+                throw new Error("Data batas wilayah Jawa Timur kosong.");
+            }
+
+            dataBatasJatimGIS = geojson;
+        }
+
+        // Membuat peta Leaflet
+        if (!petaGIS) {
+
+            wadah.innerHTML = "";
+
+            petaGIS = L.map(wadah).setView([-7.7, 112.5], 7);
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution:
+                        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                }
+            ).addTo(petaGIS);
+        }
+
+        // Menghapus layer lama
+        if (layerWilayahGIS) {
+            petaGIS.removeLayer(layerWilayahGIS);
+        }
+
+        // Menggambar poligon kabupaten/kota
+        layerWilayahGIS = L.geoJSON(dataBatasJatimGIS, {
+
+            style: function(feature) {
+
+                const properti = feature.properties || {};
+                const nama = properti.WADMKK || properti.NAMOBJ || "";
+                const wilayah = cariDataWilayahGIS(nama);
+
+                const pilihan = document.getElementById("filterPetaBencana");
+                const jenis = pilihan ? pilihan.value : "total";
+
+                const jumlah = hitungKejadianGIS(wilayah, jenis);
+
+                return {
+                    fillColor: warnaKategoriGIS(jumlah),
+                    weight: 1.5,
+                    color: "#FFFFFF",
+                    opacity: 1,
+                    fillOpacity: jumlah === null ? 0.35 : 0.78
+                };
+            },
+
+            onEachFeature: function(feature, layer) {
+
+                const properti = feature.properties || {};
+                const nama = properti.WADMKK || properti.NAMOBJ || "Wilayah";
+
+                layer.bindPopup("");
+
+                layer.on("mouseover", function() {
+                    layer.setStyle({
+                        weight: 3,
+                        color: "#102A43",
+                        fillOpacity: 0.95
+                    });
+
+                    layer.bringToFront();
+                });
+
+                layer.on("mouseout", function() {
+                    perbaruiTampilanGIS();
+                });
+
+                layer.on("click", function() {
+
+                    const pilihan = document.getElementById("filterPetaBencana");
+                    const jenis = pilihan ? pilihan.value : "total";
+
+                    const wilayah = cariDataWilayahGIS(nama);
+                    const jumlah = hitungKejadianGIS(wilayah, jenis);
+
+                    layer.setPopupContent(
+                        isiPopupGIS(nama, wilayah, jenis, jumlah)
+                    );
+                });
+            }
+
+        }).addTo(petaGIS);
+
+        // Menyesuaikan tampilan seluruh Jawa Timur
+        const batasPeta = layerWilayahGIS.getBounds();
+
+        if (batasPeta.isValid()) {
+            petaGIS.fitBounds(batasPeta, {
+                padding: [15, 15]
+            });
+        }
+
+        // Menghubungkan filter jenis bencana
+        const filter = document.getElementById("filterPetaBencana");
+
+        if (filter) {
+            filter.onchange = function() {
+                perbaruiTampilanGIS();
+            };
+        }
+
+        perbaruiTampilanGIS();
+
+        setTimeout(() => {
+            petaGIS.invalidateSize();
+        }, 300);
+
+    } catch (error) {
+
+        console.error("Gagal memuat peta GIS:", error);
+
+        wadah.innerHTML = `
+            <div style="padding:20px;text-align:center;">
+                <strong>Peta GIS belum berhasil dimuat.</strong>
+                <p>${amanTeksGIS(error.message)}</p>
+                <p>Periksa koneksi internet dan coba muat ulang halaman.</p>
+            </div>
+        `;
+    }
+}
+
+//tampilkanPeta(dataBerdasarkanFilter());
 
 // VISUALISASI 1: HEATMAP INTENSITAS BENCANA
 
@@ -817,12 +1038,15 @@ if (heatmapBencana) {
         </div>
     `;
 }
+
 // VISUALISASI 2: BUBBLE CHART
 
 const bubbleCanvas = document.getElementById("bubbleBencana");
+
 const warnaAngkaBubble = document.body.classList.contains("mode-gelap")
     ? "#FFEA00"
     : "#101E2B";
+
 if (bubbleCanvas) {
     const dataBubble = hasil
         .filter(wilayah => wilayah.total > 0)
@@ -844,6 +1068,7 @@ if (bubbleCanvas) {
 
     window.chartBubbleBencana = new Chart(bubbleCanvas, {
         type: "bubble",
+
         data: {
             datasets: [{
                 label: "Kabupaten/Kota",
@@ -853,13 +1078,16 @@ if (bubbleCanvas) {
                 borderWidth: 2
             }]
         },
+
         options: {
             responsive: true,
             maintainAspectRatio: false,
+
             plugins: {
                 legend: {
                     display: false
                 },
+
                 tooltip: {
                     callbacks: {
                         label: function(context) {
@@ -875,52 +1103,90 @@ if (bubbleCanvas) {
                     }
                 }
             },
-scales: {
+
+            scales: {
     x: {
-        type: "linear",
-        position: "bottom",
-        beginAtZero: true,
-        title: {
-            display: true,
-            text: "JUMLAH JENIS BENCANA",
-            color: "#36B3B2",
-            font: {
-                size: 13,
-                weight: "bold"
+        display: true,
+                    type: "linear",
+                    position: "bottom",
+                    beginAtZero: true,
+
+                    title: {
+                        display: true,
+                        text: "SUMBU X — JUMLAH JENIS BENCANA (JENIS)",
+                        color: document.body.classList.contains("mode-gelap")
+                            ? "#5EEAD4"
+                            : "#167D8D",
+                        font: {
+                            size: 14,
+                            weight: "bold"
+                        },
+                        padding: 12
+                    },
+
+                    ticks: {
+                        stepSize: 1,
+                        color: warnaAngkaBubble,
+                        font: {
+                            size: 12,
+                            weight: "bold"
+                        }
+                    },
+
+                    grid: {
+                        color: document.body.classList.contains("mode-gelap")
+                            ? "rgba(255,255,255,0.22)"
+                            : "rgba(35,70,90,0.22)",
+                        lineWidth: 1.2
+                    },
+
+                    border: {
+                        color: "#36B3B2",
+                        width: 1.5
+                    }
+                },
+
+              y: {
+    display: true,
+    type: "linear",
+                    title: {
+                        display: true,
+                        text: "SUMBU Y — TOTAL KEJADIAN BENCANA",
+                        color: document.body.classList.contains("mode-gelap")
+                            ? "#5EEAD4"
+                            : "#167D8D",
+                        font: {
+                            size: 14,
+                            weight: "bold"
+                        },
+                        padding: 12
+                    },
+
+                    ticks: {
+                        color: warnaAngkaBubble,
+                        font: {
+                            size: 12,
+                            weight: "bold"
+                        }
+                    },
+
+                    grid: {
+                        color: document.body.classList.contains("mode-gelap")
+                            ? "rgba(255,255,255,0.22)"
+                            : "rgba(35,70,90,0.22)",
+                        lineWidth: 1.2
+                    },
+
+                    border: {
+                        color: "#36B3B2",
+                        width: 1.5
+                    }
+                }
             }
-        },
-        ticks: {
-    stepSize: 1,
-    color: warnaAngkaBubble
-},
-        grid: {
-            color: "rgba(225, 234, 240, 0.15)"
-        }
-    },
-    y: {
-        type: "linear",
-        position: "left",
-        beginAtZero: true,
-        title: {
-            display: true,
-            text: "TOTAL KEJADIAN BENCANA",
-            color: "#36B3B2",
-            font: {
-                size: 13,
-                weight: "bold"
-            }
-        },
-       ticks: {
-    color: warnaAngkaBubble
-},
-        grid: {
-            color: "rgba(225, 234, 240, 0.15)"
-        }
-    }
-}
         }
     });
 }
+
             console.log("Data berhasil dimuat:", hasil);
             console.log("Pemeriksaan koordinat:", hasil.map(item => ({
         nama: item.nama,
@@ -1055,3 +1321,15 @@ rincianBencana.innerHTML = `
     window.chartBubbleBencana.update();
 }
     }
+// FITUR HAMBURGER MENU MOBILE
+const tombolHamburger = document.getElementById("hamburger");
+const menuNavbar = document.querySelector(".navbar nav");
+
+tombolHamburger.addEventListener("click", function () {
+    menuNavbar.classList.toggle("menu-terbuka");
+
+    const menuTerbuka = menuNavbar.classList.contains("menu-terbuka");
+
+    tombolHamburger.textContent = menuTerbuka ? "✕" : "☰";
+    tombolHamburger.setAttribute("aria-expanded", menuTerbuka);
+}); 
