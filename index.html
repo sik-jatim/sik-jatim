@@ -6,14 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>SIK-JATIM | Sistem Informasi Kebencanaan</title>
-<link rel="icon" type="image/png" href="assets/logo-sik-jatim.png?v=2">
+<link rel="icon" type="image/png" href="assets/logo-sik-jatim.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
 </head>
 
 <body>
 
    
-<!-- NAVIGASI -->
 <header class="navbar">
     <div class="logo">
         <h2>SIK-JATIM</h2>
@@ -31,6 +36,13 @@
 <small class="logo-tagline">Siap, Tanggap, Selamat</small>
     </div>
 </a>
+    </div>
+</a>
+
+<button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+    ☰
+</button>
+
 
     <a href="#beranda">Beranda</a>
     <a href="#profil">Profil</a>
@@ -136,72 +148,35 @@
     </div>
 
 </section>
-
-
 <!-- PROFIL SAYA -->
 <section class="profil-saya" id="profil-saya">
 
-    <div class="profile-heading">
-        <span>IDENTITAS PENGEMBANG</span>
-        <h2>Profil Saya</h2>
-        <p>Mengenal pengembang Sistem Informasi Kebencanaan Jawa Timur.</p>
-    </div>
+    <h2>Profil Saya</h2>
 
-    <div class="profile-container">
+    <div class="about-me">
 
-        <div class="profile-avatar">
-            <div class="avatar-circle">EA</div>
-            <h3>ERGI AHMAD FAHRIZI</h3>
-            <p>Mahasiswa Informatika</p>
-        </div>
+        <div class="avatar-profil">EA</div>
 
-        <div class="profile-info">
+        <h3>ERGI AHMAD FAHRIZI</h3>
 
-            <h3>Data Diri</h3>
+        <p class="subtitle-profil">Mahasiswa Informatika</p>
 
-            <div class="biodata">
+        <p>
+            Saya merupakan mahasiswa Program Studi Informatika
+            di STTM AR FACHRUDDIN.
+        </p>
 
-                <div class="biodata-item">
-                    <span>Nama Lengkap</span>
-                    <strong>ERGI AHMAD FAHRIZI</strong>
-                </div>
+        <p>
+            Saya mengembangkan Sistem Informasi Kebencanaan Jawa Timur
+            (SIK-JATIM) sebagai proyek pengolahan dan visualisasi
+            data kebencanaan tahun 2024.
+        </p>
 
-                <div class="biodata-item">
-                    <span>Nomor Induk Mahasiswa</span>
-                    <strong>26101006</strong>
-                </div>
-
-                <div class="biodata-item">
-                    <span>Universitas</span>
-                    <strong>STTM AR FACHRUDDIN</strong>
-                </div>
-
-                <div class="biodata-item">
-                    <span>Program Studi</span>
-                    <strong>Informatika</strong>
-                </div>
-
-            </div>
-
-            <div class="about-me">
-                <h3>Tentang Saya</h3>
-
-                <p>
-                    Saya adalah mahasiswa Program Studi Informatika
-                    di STTM AR FACHRUDDIN. Saya mengembangkan
-                    Sistem Informasi Kebencanaan Jawa Timur
-                    (SIK-JATIM) sebagai proyek pengolahan dan
-                    visualisasi data kebencanaan tahun 2024.
-                </p>
-
-                <p>
-                    Melalui proyek ini, saya berupaya menyajikan
-                    informasi kebencanaan dalam bentuk website
-                    yang informatif, interaktif, dan mudah dipahami.
-                </p>
-            </div>
-
-        </div>
+        <p>
+            Melalui proyek ini, saya berharap dapat menghadirkan
+            website yang informatif, interaktif, dan mudah dipahami
+            oleh masyarakat.
+        </p>
 
     </div>
 
@@ -312,9 +287,7 @@
 
 
     <!-- DATA WILAYAH -->
-   
-<!-- DATA WILAYAH -->
-<section class="wilayah" id="wilayah">
+
 
    
 <!-- DATA WILAYAH -->
@@ -420,18 +393,115 @@
 
         <h2>Analisis Kebencanaan</h2>
 
-<!-- PETA PERSEBARAN BENCANA -->
+<!-- PETA GIS PERSEBARAN BENCANA -->
 <div class="peta-container">
-    <h3>Peta Persebaran Kebencanaan Jawa Timur</h3>
+
+   
+<!-- PETA GIS PERSEBARAN BENCANA -->
+<div class="peta-container">
+
+    <h3>Peta Persebaran Intensitas Kebencanaan Jawa Timur</h3>
 
     <p>
-        Persebaran lokasi kabupaten dan kota berdasarkan
-        koordinat geografis data kebencanaan tahun 2024.
+        Visualisasi persebaran tingkat kejadian bencana
+        berdasarkan wilayah kabupaten dan kota di Jawa Timur tahun 2024.
     </p>
 
-    <div id="petaBencana">
-        Memuat peta persebaran wilayah...
+    <!-- GAMBAR PETA JAWA TIMUR -->
+    <div id="petaBencana" class="peta-gambar-statis">
+        <img
+            src="assets/peta-jawa-timur.png"
+            alt="Peta Persebaran Kebencanaan Jawa Timur"
+        >
     </div>
+
+    <!-- LEGENDA INTENSITAS -->
+    <div class="legenda-peta">
+
+        <span>
+            <i style="background:#168AAD"></i>
+            Rendah (0–9 kejadian)
+        </span>
+
+        <span>
+            <i style="background:#FACC15"></i>
+            Sedang (10–19 kejadian)
+        </span>
+
+        <span>
+            <i style="background:#DC2626"></i>
+            Tinggi (≥20 kejadian)
+        </span>
+
+    </div>
+
+
+<div class="keterangan-klasifikasi">
+
+    <h4>Keterangan Klasifikasi Intensitas Bencana</h4>
+
+    <p>
+        Pengelompokan intensitas kejadian bencana
+        berdasarkan jumlah kejadian yang tercatat
+        pada setiap kabupaten/kota di Jawa Timur
+        selama tahun 2024.
+    </p>
+
+    <div class="item-klasifikasi">
+        <span class="warna-klasifikasi rendah"></span>
+        <div>
+            <strong>Rendah (0–9 kejadian)</strong>
+            <p>Wilayah dengan jumlah kejadian bencana antara 0 sampai 9 kali.</p>
+        </div>
+    </div>
+
+    <div class="item-klasifikasi">
+        <span class="warna-klasifikasi sedang"></span>
+        <div>
+            <strong>Sedang (10–19 kejadian)</strong>
+            <p>Wilayah dengan jumlah kejadian bencana antara 10 sampai 19 kali.</p>
+        </div>
+    </div>
+
+    <div class="item-klasifikasi">
+        <span class="warna-klasifikasi tinggi"></span>
+        <div>
+            <strong>Tinggi (≥20 kejadian)</strong>
+            <p>Wilayah dengan jumlah kejadian bencana sebanyak 20 kali atau lebih.</p>
+        </div>
+    </div>
+
+    <div class="sumber-klasifikasi">
+        <strong>Sumber dan Metodologi</strong>
+        <p>
+            Sumber data: BNPB dan/atau BPBD Provinsi Jawa Timur,
+            sesuai dataset yang digunakan.
+        </p>
+        <p>
+            Batas kategori warna ditetapkan oleh pengembang
+            SIK-JATIM GIS untuk keperluan visualisasi
+            dan analisis frekuensi kejadian, bukan merupakan
+            standar klasifikasi resmi BNPB.
+        </p>
+        <p>Periode pengamatan: Tahun 2024.</p>
+
+        <p>
+            Referensi:
+            <a href="https://data.bnpb.go.id/dataset/data-bencana-indonesia"
+               target="_blank">
+                Portal Satu Data Bencana Indonesia (BNPB)
+            </a>
+            |
+            <a href="https://data.bnpb.go.id/dataset/laporan-kejadian"
+               target="_blank">
+                Laporan Kejadian BPBD Jawa Timur
+            </a>
+        </p>
+    </div>
+
+</div>
+
+
 </div>
 
         <p>
@@ -524,15 +594,18 @@
         <p>
             Sistem Informasi Kebencanaan Jawa Timur
         </p>
+
 <!-- PROFIL PENGEMBANG -->
 <div class="footer-profile">
-    <div class="footer-profile-avatar">EA</div>
+
+    <div class="footer-profile-avatar">
+        EA
+    </div>
 
     <div class="footer-profile-info">
         <h3>ERGI AHMAD FAHRIZI</h3>
         <p>Mahasiswa Informatika</p>
         <p>STTM AR FACHRUDDIN</p>
-
         <p class="footer-about">
             Pengembang Sistem Informasi Kebencanaan
             Jawa Timur (SIK-JATIM), sebagai proyek
@@ -540,7 +613,9 @@
             tahun 2024.
         </p>
     </div>
+
 </div>
+
         <div class="footer-links">
             <a href="#beranda">Beranda</a>
             <a href="#profil">Profil</a>
@@ -639,6 +714,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
    <script src="script.js"></script>
 
 <!-- KESIMPULAN DAN REKOMENDASI -->
