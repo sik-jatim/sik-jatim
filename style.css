@@ -8477,22 +8477,26 @@ body.mode-gelap .profil-saya .about-me p:not(.subtitle-profil) {
    BLUE NAVY + ORANGE TEGAS
 ========================================== */
 
+
 :root {
-    --sik-navy: #123B64;
-    --sik-blue: #246EAA;
+    /* IDENTITAS UTAMA SIK-JATIM */
+    --sik-navy: #0B1F3A;
+    --sik-blue: #2563EB;
     --sik-orange: #F28C28;
     --sik-orange-light: #FFB45C;
 
+    /* MODE TERANG */
     --sik-light-bg: #F4F7FB;
     --sik-light-card: #FFFFFF;
-    --sik-light-text: #263849;
-    --sik-light-muted: #647789;
+    --sik-light-text: #1E293B;
+    --sik-light-muted: #64748B;
 
-    --sik-dark-bg: #101D30;
-    --sik-dark-section: #172B40;
-    --sik-dark-card: #1C3047;
+    /* MODE GELAP */
+    --sik-dark-bg: #0B172A;
+    --sik-dark-section: #12243A;
+    --sik-dark-card: #1B304A;
     --sik-dark-text: #E2E8F0;
-    --sik-dark-muted: #CBD5E1;
+    --sik-dark-muted: #B8C7D9;
 }
 
 /* ==========================================
@@ -8528,47 +8532,56 @@ body:not(.mode-gelap) .data {
     background-color: #EAF1F8 !important;
 }
 
+
 /* ==========================================
-   SIK-JATIM - NAVBAR BIRU NAVY + ORANGE
+   SIK-JATIM - NAVBAR MODERN NAVY + ORANGE
 ========================================== */
 
+/* DASAR NAVBAR */
 .navbar {
-    background: #123B64 !important;
-    border-bottom: 3px solid #F28C28 !important;
-    box-shadow: 0 4px 15px rgba(18, 59, 100, 0.20);
+    background: var(--sik-navy) !important;
+    border-bottom: 3px solid var(--sik-orange) !important;
+    box-shadow: 0 5px 20px rgba(11, 31, 58, 0.18);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* MENU NAVIGASI */
 .navbar nav a:not(.logo-navbar) {
-    color: #FFFFFF !important;
-    transition: color 0.25s ease, background 0.25s ease;
+    color: #EAF0FF !important;
+    transition: all 0.25s ease;
 }
 
+/* EFEK HOVER */
 .navbar nav a:not(.logo-navbar):hover {
-    color: #FFB45C !important;
+    color: var(--sik-orange-light) !important;
 }
 
+/* IDENTITAS LOGO */
 .navbar .logo-teks strong {
     color: #FFFFFF !important;
 }
 
 .navbar .logo-teks small {
-    color: #DCE8F4 !important;
+    color: #C5D2E2 !important;
 }
 
+/* TOMBOL HAMBURGER */
 .navbar .hamburger {
     color: #FFFFFF !important;
 }
 
 .navbar .hamburger:hover {
-    color: #FFB45C !important;
+    color: var(--sik-orange-light) !important;
 }
 
 /* TOMBOL GANTI TEMA */
 .navbar button {
-    border-color: #F28C28;
+    border-color: var(--sik-orange) !important;
 }
 
+/* MODE GELAP */
 body.mode-gelap .navbar {
-    background: #123B64 !important;
-    border-bottom: 3px solid #F28C28 !important;
+    background: var(--sik-dark-bg) !important;
+    border-bottom: 3px solid var(--sik-orange) !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
 }
