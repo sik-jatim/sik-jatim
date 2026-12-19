@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,59 +7,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>SIK-JATIM | Sistem Informasi Kebencanaan</title>
-<link rel="icon" type="image/png" href="assets/logo-sik-jatim.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/logo-sik-jatim.png">
+
     <link rel="stylesheet" href="style.css">
 
-<link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
 </head>
 
 <body>
 
    
+
 <header class="navbar">
-    <div class="logo">
-        <h2>SIK-JATIM</h2>
-        <p>Sistem Informasi Kebencanaan Jawa Timur</p>
-    </div>
 
- 
-<nav>
-   <a href="#beranda" class="logo-navbar">
-    <img src="assets/logo-sik-jatim.png" alt="Logo SIK-JATIM">
+    <nav>
 
-    <div class="logo-teks">
-        <strong>SIK-JATIM</strong>
-        <small>Sistem Informasi Kebencanaan Jawa Timur</small>
-<small class="logo-tagline">Siap, Tanggap, Selamat</small>
-    </div>
-</a>
-    </div>
-</a>
+        <!-- IDENTITAS SIK-JATIM -->
+        <a href="#beranda" class="logo-navbar">
+            <img src="assets/logo-sik-jatim.png" alt="Logo SIK-JATIM">
 
-<button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
-    ☰
-</button>
+            <div class="logo-teks">
+                <strong>SIK-JATIM</strong>
+                <small>Sistem Informasi Kebencanaan Jawa Timur</small>
+                <small class="logo-tagline">Siap, Tanggap, Selamat</small>
+            </div>
+        </a>
 
+        <!-- TOMBOL MENU HP -->
+        <button class="hamburger" id="hamburger"
+                aria-label="Buka menu" aria-expanded="false">
+            ☰
+        </button>
 
-    <a href="#beranda">Beranda</a>
-    <a href="#profil">Profil</a>
-    <a href="#profil-saya">Profil Saya</a>
-    <a href="#statistik">Statistik</a>
-    <a href="#wilayah">Data Wilayah</a>
-    <a href="#peringkat">Peringkat</a>
-    <a href="#analisis">Analisis</a>
-    <a href="#metodologi">Metodologi</a>
-    <a href="#sumber-data">Sumber Data</a>
-    <a href="#kesimpulan">Kesimpulan</a>
-</nav>
+        <!-- MENU NAVIGASI -->
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#profil-saya">Profil Saya</a>
+        <a href="#statistik">Statistik</a>
+        <a href="#wilayah">Data Wilayah</a>
+        <a href="#peringkat">Peringkat</a>
+        <a href="#analisis">Analisis</a>
+        <a href="#metodologi">Metodologi</a>
+        <a href="#sumber-data">Sumber Data</a>
+        <a href="#kesimpulan">Kesimpulan</a>
 
-<button id="tombolTema" onclick="ubahTema()">
-    🌙 Mode Gelap
-</button>
+    </nav>
+
+    <!-- TOMBOL MODE GELAP -->
+    <button id="tombolTema" onclick="ubahTema()">
+        🌙 Mode Gelap
+    </button>
 
 </header>
 
@@ -371,21 +372,44 @@
             jumlah kejadian bencana.
         </p>
 
-        <div class="ranking-box" id="daftarPeringkat">
+        
 
-            <p>
-                Peringkat wilayah akan ditampilkan
-                setelah data Excel diintegrasikan.
-            </p>
+<div class="ranking-box" id="daftarPeringkat">
 
-        </div>
-        <div class="hero-visual">
-            <img
-    src="assets/peta-jawa-timur.png"
-    alt="Peta Persebaran Wilayah Jawa Timur"
-    class="hero-map-image"
->
-    </section>
+    <p>
+        Peringkat wilayah akan ditampilkan
+        setelah data Excel diintegrasikan.
+    </p>
+
+</div>
+<div class="ranking-box" id="daftarPeringkat">
+
+    <p>
+        Peringkat wilayah akan ditampilkan
+        setelah data Excel diintegrasikan.
+    </p>
+
+</div>
+
+<div class="hero-visual">
+    <img
+        src="assets/peta-jawa-timur.png"
+        alt="Peta Persebaran Wilayah Jawa Timur"
+        class="hero-map-image"
+    >
+</div>
+        <a href="#statistik" class="btn">
+            Jelajahi Data
+        </a>
+
+    </div>
+
+  
+
+</section>
+
+</section>
+
 
 
     <!-- ANALISIS -->
@@ -393,11 +417,7 @@
 
         <h2>Analisis Kebencanaan</h2>
 
-<!-- PETA GIS PERSEBARAN BENCANA -->
-<div class="peta-container">
-
-   
-<!-- PETA GIS PERSEBARAN BENCANA -->
+<!-- PETA PERSEBARAN BENCANA -->
 <div class="peta-container">
 
     <h3>Peta Persebaran Intensitas Kebencanaan Jawa Timur</h3>
@@ -631,6 +651,7 @@
             Sistem Informasi Kebencanaan Jawa Timur.
         </p>
 
+    </footer>
     
 <!-- METODOLOGI PENGOLAHAN DATA -->
 <section class="metodologi" id="metodologi">
@@ -710,7 +731,6 @@
     Waktu akses:
     <span id="waktuAkses">Memuat waktu...</span>
 </p>
-</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
