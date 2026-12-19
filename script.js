@@ -504,11 +504,29 @@ if (chartTren) {
         data: {
             labels: dataDominan.map(item => item.nama),
             datasets: [{
-                label: "Jumlah Kejadian",
-                data: dataDominan.map(item => item.jumlah),
-                backgroundColor: "#167D8D",
-                borderRadius: 6
-            }]
+    label: "Jumlah Kejadian",
+    data: dataDominan.map(item => item.jumlah),
+
+   backgroundColor: [
+    "#2563EB",
+    "#FF7900",
+    "#A020F0",
+    "#38B6FF",
+    "#C77DFF"
+],
+
+borderColor: [
+    "#1D4ED8",
+    "#E65C00",
+    "#7200C9",
+    "#0066CC",
+    "#A020F0"
+],
+
+    borderWidth: 1,
+    borderRadius: 8,
+    borderSkipped: false
+}]
         },
         options: {
             indexAxis: "y",
@@ -525,7 +543,7 @@ if (chartTren) {
         title: {
             display: true,
             text: "Jumlah Jenis Bencana",
-            color: "#36B3B2",
+            color: "#0B1F3A",
             font: {
                 size: 13,
                 weight: "bold"
@@ -536,7 +554,7 @@ if (chartTren) {
    color: "#FFFFFF"
 },
         grid: {
-            color: "rgba(225, 234, 240, 0.12)"
+           color: "rgba(11, 31, 58, 0.08)"
         }
     },
     y: {
@@ -544,7 +562,7 @@ if (chartTren) {
         title: {
             display: true,
             text: "Total Kejadian Bencana",
-            color: "#36B3B2",
+           color: "#0B1F3A",
             font: {
                 size: 13,
                 weight: "bold"
@@ -554,7 +572,7 @@ if (chartTren) {
     color: "#FFFFFF"
 },
         grid: {
-            color: "rgba(225, 234, 240, 0.12)"
+           color: "rgba(11, 31, 58, 0.08)"
         }
     }
 }
@@ -576,17 +594,19 @@ if (chartKomposisi) {
         data: {
             labels: wilayahKomposisi.map(item => item.nama),
             datasets: jenis.map((item, index) => {
-              const warna = [
-    "#00F5FF", // Banjir - Neon Cyan
-    "#FFE600", // Cuaca ekstrem - Neon Yellow
-    "#FF1744", // Erupsi - Neon Red
-    "#00FF85", // Gelombang - Neon Green
-    "#D500F9", // Gempabumi - Neon Purple
-    "#FF9100", // Kebakaran - Neon Orange
-    "#2979FF", // Kekeringan - Electric Blue
-    "#C6FF00", // Tanah longsor - Neon Lime
-    "#FF00C8"  // Tsunami - Neon Pink
+              
+const warna = [
+    "#2563EB", // Biru utama
+    "#FF7900", // Orange vivid
+    "#A020F0", // Ungu vivid
+    "#38B6FF", // Biru terang
+    "#FFAA33", // Orange terang
+    "#C77DFF", // Ungu terang
+    "#0066CC", // Biru tua
+    "#E65C00", // Orange tua
+    "#7200C9"  // Ungu tua
 ];
+
                 return {
                     label: item.nama,
                     data: wilayahKomposisi.map(wilayah => {
