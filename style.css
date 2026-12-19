@@ -2,15 +2,26 @@
    PALET WARNA SIK-JATIM
 ================================= */
 
+
 :root {
-    --warna-navy: #101E2B;
-    --warna-teal: #167D8D;
-    --warna-turquoise: #36B3B2;
-    --warna-electric-yellow: #FFEA00;
-    --warna-flame-orange: #FF4500;
+    /* WARNA UTAMA */
+    --warna-navy: #0B1F3A;
+    --warna-biru: #2563EB;
+    --warna-biru-terang: #38B6FF;
+    --warna-biru-gelap: #0066CC;
+
+    /* WARNA AKSEN */
+    --warna-orange: #FF7900;
+    --warna-orange-terang: #FFAA33;
+    --warna-ungu: #A020F0;
+    --warna-ungu-terang: #C77DFF;
+
+    /* WARNA NETRAL */
     --warna-putih: #FFFFFF;
-    --warna-abu-terang: #E1EAF0;
+    --warna-abu-terang: #F1F5F9;
+    --warna-abu: #647789;
 }
+
 * {
     margin: 0;
     padding: 0;
@@ -29,13 +40,13 @@ body {
     font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-/* NAVBAR */
 
+/* NAVBAR */
 
 /* NAVBAR SIK-JATIM */
 
 .navbar {
-    background: #173F68;
+    background: linear-gradient(110deg, #0B1F3A, #0066CC);
     color: #FFFFFF;
     padding: 18px 5%;
     display: flex;
@@ -57,7 +68,7 @@ body {
 .logo p {
     font-size: 11px;
     margin-top: 5px;
-    color: #F2F0E9;
+    color: #DCEBFA;
 }
 
 nav {
@@ -67,24 +78,21 @@ nav {
 }
 
 nav a {
-    color: var(--warna-putih);
+    color: #FFFFFF;
     text-decoration: none;
     font-size: 13px;
     transition: 0.3s ease;
 }
 
 nav a:hover {
-    color: var(--warna-electric-yellow);
-}
-nav a:hover {
-    color: #D9822B;
+    color: #FFAA33;
 }
 
 /* BERANDA */
 
 .hero {
     min-height: 480px;
-    background: linear-gradient(120deg, #102A43, #167D8D);
+    background: linear-gradient(120deg, #0B1F3A, #0066CC);
     color: #FFFFFF;
     display: flex;
     align-items: center;
@@ -96,7 +104,7 @@ nav a:hover {
 }
 
 .subtitle {
-    color: #E4BD69;
+    color: #FFAA33;
     font-weight: bold;
     letter-spacing: 2px;
 }
@@ -114,8 +122,8 @@ nav a:hover {
 
 .btn {
     display: inline-block;
-    background: #D6A84B;
-    color: #102A43;
+    background: #FF7900;
+    color: #FFFFFF;
     padding: 14px 28px;
     text-decoration: none;
     border-radius: 8px;
@@ -124,17 +132,16 @@ nav a:hover {
 }
 
 .btn:hover {
-    background: #E8C779;
+    background: #FFAA33;
     transform: translateY(-2px);
 }
 
 /* PROFIL */
 
-
 .profil {
     padding: 75px 9%;
     text-align: center;
-    background: #F2F0E9;
+    background: #F1F5F9;
 }
 
 .profil h2,
@@ -144,7 +151,7 @@ nav a:hover {
 .analisis h2 {
     font-size: 30px;
     margin-bottom: 20px;
-    color: #173F68;
+    color: #0B1F3A;
 }
 
 .profil p,
@@ -162,8 +169,10 @@ nav a:hover {
 .data {
     padding: 75px 8%;
     text-align: center;
-    background: #F3F6FA;
-}.data > p {
+    background: #FFFFFF;
+}
+
+.data > p {
     color: #647789;
 }
 
@@ -175,181 +184,19 @@ nav a:hover {
 .card p {
     font-size: 30px;
     font-weight: bold;
-    color: #167D8D;
+    color: #2563EB;
 }
 
-.card h3 {
-    color: #52677d;
-    margin-bottom: 20px;
+/* EFEK HOVER TABEL DATA WILAYAH */
+tbody tr:hover {
+    background: #EAF4FF;
+    transition: background 0.2s ease;
 }
-
-.card p {
-    font-size: 30px;
-    font-weight: bold;
-    color: #176b87;
-}
-
-/* DATA WILAYAH */
-
-.wilayah {
-    padding: 75px 8%;
-    text-align: center;
-    background: #FFFFFF;
-}
-
-.table-container {
-    margin-top: 35px;
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-}
-
-th {
-    background: #102A43;
-    color: #FFFFFF;
-    padding: 17px;
-}
-
-td {
-    padding: 17px;
-    border-bottom: 1px solid #DCE3EA;
-    color: #263746;
-}
-
-/* PERINGKAT */
-
-.peringkat {
-    padding: 75px 8%;
-    text-align: center;
-    background: #F3F6FA;
-}
-
-.ranking-box {
-    background: #FFFFFF;
-    padding: 35px;
-    margin-top: 30px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px #00000010;
-}
-
-/* ANALISIS */
-
-.analisis {
-    padding: 75px 8%;
-    text-align: center;
-    background: white;
-}
-
-.analysis-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 35px;
-}
-
-.analysis-card {
-    background: #F3F6FA;
-    padding: 30px;
-    border-radius: 12px;
-    text-align: left;
-    border-left: 4px solid #167D8D;
-}
-
-.analysis-card h3 {
-    margin-bottom: 15px;
-    color: #167D8D;
-}
-
-.analysis-card p {
-    line-height: 1.7;
-    color: #647789;
-}
-
-/* FOOTER */
-
-.footer {
-    background: #102A43;
-    color: #FFFFFF;
-    text-align: center;
-    padding: 45px 20px;
-}
-.footer h2 {
-    margin-bottom: 10px;
-}
-
-.footer p {
-    color: #D5E3EA;
-    margin: 12px 0;
-}
-.footer-links {
-    margin: 25px 0;
-}
-
-.footer-links a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-size: 13px;
-}
-
-/* HOVER LINK FOOTER */
-.footer-links a:hover {
-    color: var(--warna-electric-yellow) !important;
-    transition: color 0.3s ease;
-}
-/* GARIS PEMISAH FOOTER SIK-JATIM */
-.footer hr {
-    border: 0;
-    border-top: 1px solid var(--warna-teal);
-    margin: 25px auto;
-    max-width: 900px;
-    opacity: 0.8;
-}
-
-.copyright {
-    font-size: 12px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    .navbar {
-        flex-direction: column;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 14px;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .cards,
-    .analysis-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .profil,
-    .data,
-    .wilayah,
-    .peringkat,
-    .analisis {
-        padding: 50px 6%;
-    }
-}
-
 /* PROFIL SAYA */
 
 .profil-saya {
     padding: 80px 8%;
-    background: #eaf0f7;
+    background: #F1F5F9;
 }
 
 .profile-heading {
@@ -358,7 +205,7 @@ td {
 }
 
 .profile-heading span {
-    color: #176b87;
+    color: #A020F0;
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -366,7 +213,7 @@ td {
 
 .profile-heading h2 {
     font-size: 32px;
-    color: #102d4d;
+    color: #0B1F3A;
     margin: 12px 0;
 }
 
@@ -377,21 +224,21 @@ td {
 .profile-container {
     max-width: 1000px;
     margin: auto;
-    background: white;
+    background: #FFFFFF;
     padding: 40px;
     border-radius: 15px;
     display: grid;
     grid-template-columns: 300px 1fr;
     gap: 40px;
-    box-shadow: 0 5px 25px #00000010;
+    box-shadow: 0 5px 25px rgba(11, 31, 58, 0.10);
 }
 
 .profile-avatar {
-    background: #102d4d;
+    background: #0B1F3A;
     border-radius: 12px;
     padding: 35px 20px;
     text-align: center;
-    color: white;
+    color: #FFFFFF;
     align-self: start;
 }
 
@@ -399,15 +246,15 @@ td {
     width: 130px;
     height: 130px;
     border-radius: 50%;
-    background: #f2a93b;
-    color: #102d4d;
+    background: #FFAA33;
+    color: #0B1F3A;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 42px;
     font-weight: bold;
     margin: 0 auto 25px;
-    border: 5px solid white;
+    border: 5px solid #FFFFFF;
 }
 
 .profile-avatar h3 {
@@ -416,12 +263,12 @@ td {
 }
 
 .profile-avatar p {
-    color: #c4d5e6;
+    color: #DCE5ED;
     font-size: 14px;
 }
 
 .profile-info h3 {
-    color: #102d4d;
+    color: #0B1F3A;
     font-size: 22px;
     margin-bottom: 20px;
 }
@@ -433,7 +280,7 @@ td {
 
 .biodata-item {
     padding-bottom: 12px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #DCE5ED;
 }
 
 .biodata-item span {
@@ -444,7 +291,7 @@ td {
 }
 
 .biodata-item strong {
-    color: #102d4d;
+    color: #0B1F3A;
     font-size: 15px;
 }
 
@@ -464,88 +311,21 @@ td {
         padding: 25px;
     }
 }
+
 /* GRAFIK STATISTIK SIK-JATIM */
 
 .grafik-container {
-    background: white;
+    background: #FFFFFF;
     padding: 25px;
     margin: 25px 0;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.08);
+    overflow: hidden;
 }
 
 .grafik-container h3 {
-    color: #183b35;
+    color: #0B1F3A;
     margin-bottom: 25px;
-}
-
-/* GRAFIK BATANG DISTRIBUSI BENCANA */
-.chart-item {
-    margin-bottom: 18px;
-}
-
-.chart-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 7px;
-    font-size: 14px;
-    color: var(--warna-navy);
-}
-
-.chart-track {
-    height: 15px;
-    background: #e1eaf0;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.chart-fill {
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        #167D8D,
-        #36B3B2
-    );
-    border-radius: 20px;
-    transition: width 0.5s ease;
-}
-
-.chart-number {
-    font-weight: bold;
-    color: #167D8D;
-}
-
-/* MODE GELAP */
-body.mode-gelap .chart-label {
-    color: #E1EAF0;
-}
-
-body.mode-gelap .chart-track {
-    background: #263B4B;
-}
-
-body.mode-gelap .chart-number {
-    color: #36B3B2;
-}
-@media (max-width: 600px) {
-    .grafik-container {
-        padding: 15px;
-    }
-}
-
-.grafik-container {
-    background: #ffffff;
-    padding: 24px;
-    margin: 24px 0;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-}
-
-.grafik-container h3 {
-    margin-bottom: 20px;
-    color: #183153;
 }
 
 .grafik-container canvas {
@@ -555,20 +335,7 @@ body.mode-gelap .chart-number {
     height: 380px;
 }
 
-/* DESAIN GRAFIK KEBENCANAAN */
-
-.grafik-container {
-    background: #ffffff;
-    padding: 25px;
-    margin: 25px 0;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.grafik-container h3 {
-    color: #183153;
-    margin-bottom: 25px;
-}
+/* GRAFIK BATANG DISTRIBUSI BENCANA */
 
 .chart-item {
     margin-bottom: 20px;
@@ -579,27 +346,48 @@ body.mode-gelap .chart-number {
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 8px;
-    color: #183153;
+    color: #0B1F3A;
     font-size: 14px;
-}
-
-.chart-number {
-    font-weight: bold;
 }
 
 .chart-track {
     width: 100%;
     height: 13px;
-    background: #e8eef3;
+    background: #E1EAF0;
     border-radius: 20px;
     overflow: hidden;
 }
 
 .chart-fill {
     height: 100%;
-    background: linear-gradient(90deg, #168aad, #34a0a4);
+    background: linear-gradient(90deg, #2563EB, #38B6FF);
     border-radius: 20px;
     transition: width 0.5s ease;
+}
+
+.chart-number {
+    font-weight: bold;
+    color: #2563EB;
+}
+
+/* MODE GELAP */
+
+body.mode-gelap .chart-label {
+    color: #E1EAF0;
+}
+
+body.mode-gelap .chart-track {
+    background: #263B4B;
+}
+
+body.mode-gelap .chart-number {
+    color: #38B6FF;
+}
+
+@media (max-width: 600px) {
+    .grafik-container {
+        padding: 15px;
+    }
 }
 
 /* FITUR PENCARIAN WILAYAH */
@@ -612,15 +400,15 @@ body.mode-gelap .chart-number {
     width: 100%;
     max-width: 450px;
     padding: 13px 16px;
-    border: 1px solid #d1dce5;
+    border: 1px solid #D1DCE5;
     border-radius: 8px;
     font-size: 15px;
     outline: none;
 }
 
 .search-container input:focus {
-    border-color: #168aad;
-    box-shadow: 0 0 5px rgba(22, 138, 173, 0.2);
+    border-color: #2563EB;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.20);
 }
 
 .filter-container {
@@ -631,43 +419,43 @@ body.mode-gelap .chart-number {
     display: block;
     margin-bottom: 8px;
     font-weight: bold;
-    color: #183153;
+    color: #0B1F3A;
 }
 
 .filter-container select {
     width: 100%;
     max-width: 450px;
     padding: 13px 16px;
-    border: 1px solid #d1dce5;
+    border: 1px solid #D1DCE5;
     border-radius: 8px;
     font-size: 15px;
-    background: white;
+    background: #FFFFFF;
     cursor: pointer;
 }
 
 /* TOMBOL DOWNLOAD CSV */
+
 .download-container {
     margin: 20px 0;
 }
 
-/* TOMBOL DOWNLOAD CSV MODE TERANG */
 .btn-download {
-    background: var(--warna-electric-yellow);
-    color: var(--warna-navy);
+    background: #2563EB;
+    color: #FFFFFF;
     padding: 13px 22px;
-    border: 1px solid var(--warna-electric-yellow);
+    border: 1px solid #2563EB;
     border-radius: 10px;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s ease;
-    box-shadow: 0 4px 12px rgba(22, 125, 141, 0.15);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
 }
 
 .btn-download:hover {
-    background: var(--warna-flame-orange);
-    color: var(--warna-putih);
-    border-color: var(--warna-flame-orange);
+    background: #FF7900;
+    color: #FFFFFF;
+    border-color: #FF7900;
     transform: translateY(-2px);
 }
 
@@ -1152,7 +940,7 @@ body {
 /* NAVIGASI */
 .navbar {
     background: #14243a;
-    border-bottom: 3px solid #d6a84b;
+    border-bottom: 3px solid #FFAA33;
     box-shadow: 0 5px 18px rgba(15, 35, 55, 0.18);
 }
 
@@ -1259,7 +1047,7 @@ nav a:hover {
 }
 
 .avatar-circle {
-    background: #d6a84b;
+    background: #FFAA33;
 }
 
 /* JUDUL BAGIAN */
@@ -1333,7 +1121,7 @@ td {
 }
 
 .card p {
-    color: #087f83 !important;
+    color: #2563EB !important;
 }
 
 /* KOTAK PERINGKAT */
@@ -1375,7 +1163,7 @@ td {
 .chart-fill {
     background: linear-gradient(
         90deg,
-        #087f83,
+        #2563EB,
         #25aaa0
     ) !important;
 }
@@ -1526,7 +1314,7 @@ td {
 }
 
 .chart-number {
-    color: #087f83 !important;
+    color: #2563EB !important;
     font-weight: bold;
 }
 
@@ -1539,8 +1327,8 @@ td {
 .chart-fill {
     background: linear-gradient(
         90deg,
-        #087f83,
-        #36b5a8
+        #2563EB,
+        #0B1F3A
     ) !important;
     border-radius: 20px;
 }
@@ -1582,7 +1370,7 @@ td {
         120deg,
         #101f35 0%,
         #173c56 55%,
-        #087f83 100%
+        #2563EB 100%
     ) !important;
     padding: 90px 9%;
 }
@@ -1649,7 +1437,7 @@ td {
 /* TOMBOL BERANDA */
 .hero .btn {
     display: inline-block;
-    background: #d6a84b;
+    background: #FFAA33;
     color: #14243a;
     padding: 15px 30px;
     border-radius: 9px;
@@ -1724,7 +1512,7 @@ td {
 
 /* NAMA PENGEMBANG */
 .profil-saya h3 {
-    color: #087f83;
+    color: #2563EB;
     font-size: 23px;
     margin-bottom: 15px;
 }
@@ -1791,7 +1579,7 @@ td {
 /* ANGKA STATISTIK */
 .statistik .card h3,
 .statistik .card h2 {
-    color: #087f83;
+    color: #2563EB;
     font-size: 36px;
     font-weight: 800;
     margin: 12px 0;
@@ -1851,7 +1639,7 @@ body.mode-gelap .statistik h2 {
 /* Angka statistik */
 body.mode-gelap .statistik .card h2,
 body.mode-gelap .statistik .card h3 {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
 }
 
 /* Judul kartu */
@@ -1902,7 +1690,7 @@ body.mode-gelap .statistik .card {
 
 body.mode-gelap .statistik .card h2,
 body.mode-gelap .statistik .card h3 {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
 }
 
 body.mode-gelap .statistik .card p {
@@ -1956,7 +1744,7 @@ body.mode-gelap section.data#statistik .card h3 {
 
 /* Angka statistik */
 body.mode-gelap section.data#statistik .card p {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
     font-size: 30px;
     font-weight: 800;
 }
@@ -2092,7 +1880,7 @@ body.mode-gelap .ranking-box {
 body.mode-gelap #totalBencana,
 body.mode-gelap #jenisBencana,
 body.mode-gelap #totalWilayah {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
     font-weight: 800;
 }
 
@@ -2105,7 +1893,7 @@ body.mode-gelap table td {
 }
 
 body.mode-gelap table th {
-    background: #087f83 !important;
+    background: #2563EB !important;
     color: #ffffff !important;
 }
 
@@ -2148,7 +1936,7 @@ body.mode-gelap {
 body.mode-gelap .navbar,
 body.mode-gelap nav {
     background: #101d30 !important;
-    border-color: #d6a84b;
+    border-color: #FFAA33;
 }
 
 body.mode-gelap nav a {
@@ -2161,7 +1949,7 @@ body.mode-gelap .hero {
         120deg,
         #101d30,
         #173f59,
-        #087f83
+        #2563EB
     ) !important;
 }
 
@@ -2216,7 +2004,7 @@ body.mode-gelap .card h3 {
 }
 
 body.mode-gelap .card p {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
 }
 
 /* PERINGKAT */
@@ -2229,11 +2017,11 @@ body.mode-gelap .ranking-box {
 /* ANALISIS */
 body.mode-gelap .analysis-card {
     background: #243449 !important;
-    border-left-color: #36b5a8 !important;
+    border-left-color: #0B1F3A !important;
 }
 
 body.mode-gelap .analysis-card h3 {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
 }
 
 body.mode-gelap .analysis-card p {
@@ -2247,7 +2035,7 @@ body.mode-gelap .profile-container {
 }
 
 body.mode-gelap .profile-heading span {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
 }
 
 body.mode-gelap .profile-heading h2,
@@ -2276,7 +2064,7 @@ body.mode-gelap .profile-avatar p {
 }
 
 body.mode-gelap .avatar-circle {
-    background: #d6a84b !important;
+    background: #FFAA33 !important;
     color: #14243a !important;
 }
 
@@ -2291,7 +2079,7 @@ body.mode-gelap table {
 }
 
 body.mode-gelap table th {
-    background: #087f83 !important;
+    background: #2563EB !important;
     color: #ffffff !important;
 }
 
@@ -2325,7 +2113,7 @@ body.mode-gelap .chart-label {
 }
 
 body.mode-gelap .chart-number {
-    color: #5eead4 !important;
+    color: #38B6FF !important;
 }
 
 body.mode-gelap .chart-track {
@@ -2335,8 +2123,8 @@ body.mode-gelap .chart-track {
 body.mode-gelap .chart-fill {
     background: linear-gradient(
         90deg,
-        #087f83,
-        #5eead4
+        #2563EB,
+        #38B6FF
     ) !important;
 }
 
@@ -2357,7 +2145,7 @@ body.mode-gelap #petaBencana {
 /* RINGKASAN DAN POPUP PETA */
 body.mode-gelap #infoPeta {
     background: #243449 !important;
-    border-color: #36b5a8 !important;
+    border-color: #0B1F3A !important;
 }
 
 body.mode-gelap #infoPeta p,
@@ -2385,7 +2173,7 @@ body.mode-gelap .metodologi-item,
 body.mode-gelap .sumber-data-card,
 body.mode-gelap .kesimpulan-card {
     background: #334155 !important;
-    border-color: #36b5a8 !important;
+    border-color: #0B1F3A !important;
 }
 
 body.mode-gelap .metodologi-item p,
@@ -2414,7 +2202,7 @@ body.mode-gelap input::placeholder {
 
 /* TOMBOL */
 body.mode-gelap .btn {
-    background: #d6a84b !important;
+    background: #FFAA33 !important;
     color: #14243a !important;
 }
 
@@ -2483,7 +2271,7 @@ body.mode-gelap #tabelWilayah {
 }
 
 body.mode-gelap #tabelWilayah th {
-    background: #087f83 !important;
+    background: #2563EB !important;
     color: #ffffff !important;
 }
 
@@ -2759,14 +2547,14 @@ nav a {
 }
 
 nav a:hover {
-    color: #e8bd76 !important;
+    color: #FFAA33 !important;
 }
 
 /* BERANDA */
 .hero {
     background: linear-gradient(
         120deg,
-        #303e32,
+        #0B1F3A,
         #526849,
         #a66b4d
     ) !important;
@@ -3088,19 +2876,18 @@ nav a:hover {
 
 /* FOOTER */
 .footer {
-    background: #303e32 !important;
-    border-top: 4px solid #d5a85b;
+    background: linear-gradient(110deg, #0B1F3A, #122F50) !important;
+    border-top: 4px solid #FF7900;
 }
 
 .footer p,
 .footer-links a {
-    color: #e5e8df !important;
+    color: #FFFFFF !important;
 }
 
 .footer-links a:hover {
-    color: #e8bd76 !important;
+    color: #FFAA33 !important;
 }
-
 /* =========================================
    MODE GELAP - EARTHY MODERN
 ========================================= */
@@ -3921,7 +3708,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #D6A84B !important;
+    color: #FFAA33 !important;
 }
 
 /* BERANDA */
@@ -3936,7 +3723,7 @@ nav a:hover {
 }
 
 .btn {
-    background: #D6A84B;
+    background: #FFAA33;
     color: #102A43;
 }
 
@@ -4035,7 +3822,7 @@ td {
 }
 
 .footer-links a:hover {
-    color: #D6A84B;
+    color: #FFAA33;
 }
 
 /* =====================================
@@ -6431,9 +6218,20 @@ body.mode-gelap #tombolTema:hover {
 #statistik .statistik-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 25px rgba(16, 42, 67, 0.12);
-    border-color: #167D8D !important;
+    border-color: #38B6FF !important;
+}
+/* AKSEN WARNA KARTU STATISTIK */
+#statistik .statistik-card:nth-child(1) {
+    border-top: 4px solid #2563EB !important;
 }
 
+#statistik .statistik-card:nth-child(2) {
+    border-top: 4px solid #FF7900 !important;
+}
+
+#statistik .statistik-card:nth-child(3) {
+    border-top: 4px solid #A020F0 !important;
+}
 /* IKON KARTU */
 #statistik .statistik-icon {
     display: flex;
@@ -6442,14 +6240,15 @@ body.mode-gelap #tombolTema:hover {
     width: 45px;
     height: 45px;
     margin-bottom: 17px;
-    background: #E8F3F5;
+    background: rgba(56, 182, 255, 0.14);
+color: #2563EB;
     border-radius: 12px;
     font-size: 22px;
 }
 
 /* JUDUL KARTU */
 #statistik .statistik-card h3 {
-    color: #52677D !important;
+    color: #0B1F3A !important;
     font-size: 15px !important;
     font-weight: 700 !important;
     margin-bottom: 10px;
@@ -6457,19 +6256,30 @@ body.mode-gelap #tombolTema:hover {
 
 /* ANGKA STATISTIK */
 #statistik .statistik-card p {
-    color: #167D8D !important;
+    color: #2563EB !important;
     font-size: 38px !important;
     font-weight: 900 !important;
     line-height: 1.2;
     margin: 8px 0;
 }
-
-/* KETERANGAN KARTU */
-#statistik .statistik-card span {
-    color: #8292A1 !important;
-    font-size: 12px;
+/* VARIASI WARNA ANGKA STATISTIK */
+#statistik .statistik-card:nth-child(1) p {
+    color: #2563EB !important;
 }
 
+#statistik .statistik-card:nth-child(2) p {
+    color: #FF7900 !important;
+}
+
+#statistik .statistik-card:nth-child(3) p {
+    color: #A020F0 !important;
+}
+/* KETERANGAN KARTU */
+#statistik .statistik-card span {
+    color: #647789 !important;
+    font-size: 12px;
+    font-weight: 500;
+}
 /* AREA VISUALISASI */
 #statistik .statistik-content {
     display: grid;
@@ -6478,18 +6288,20 @@ body.mode-gelap #tombolTema:hover {
 }
 
 /* JUDUL VISUALISASI */
-#statistik .statistik-section-heading {
-    grid-column: 1 / -1;
-    margin-bottom: 2px;
-}
-
 #statistik .statistik-section-heading h3 {
-    color: #102A43 !important;
+    color: #0B1F3A !important;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+#statistik .statistik-section-heading h3 {
+    color: #0B1F3A !important;
     font-size: 23px;
     font-weight: 800;
     margin-bottom: 8px;
 }
 
+/* DESKRIPSI JUDUL VISUALISASI */
 #statistik .statistik-section-heading p {
     color: #647789 !important;
     font-size: 14px;
@@ -6502,13 +6314,20 @@ body.mode-gelap #tombolTema:hover {
     padding: 25px !important;
     background: #FFFFFF !important;
     border: 1px solid #DCE5ED !important;
+    border-top: 4px solid #2563EB !important;
     border-radius: 16px !important;
-    box-shadow: 0 5px 18px rgba(16, 42, 67, 0.06);
+    box-shadow: 0 6px 20px rgba(16, 42, 67, 0.07);
+    transition: 0.25s ease;
+}
+
+#statistik .statistik-grafik:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(16, 42, 67, 0.11);
 }
 
 /* JUDUL KOTAK GRAFIK */
 #statistik .statistik-grafik h3 {
-    color: #102A43 !important;
+    color: #0B1F3A !important;
     font-size: 17px;
     font-weight: 800;
     margin-bottom: 8px;
@@ -6516,12 +6335,11 @@ body.mode-gelap #tombolTema:hover {
 
 /* DESKRIPSI GRAFIK */
 #statistik .statistik-grafik p {
-    color: #8292A1 !important;
+    color: #647789 !important;
     font-size: 13px;
     line-height: 1.7;
     margin-bottom: 20px;
 }
-
 /* AREA CANVAS GRAFIK */
 #statistik .statistik-grafik canvas {
     display: block;
@@ -6533,27 +6351,28 @@ body.mode-gelap #tombolTema:hover {
 /* RINGKASAN ANALISIS */
 #statistik .ringkasan-statistik {
     margin-top: 18px;
-    padding: 18px 22px;
-    background: linear-gradient(120deg, #102A43, #174B62);
-    border: 1px solid #D5AD55;
+    padding: 20px 22px;
+    background: linear-gradient(120deg, #0B1F3A, #173F68);
+    border: 1px solid rgba(56, 182, 255, 0.35);
+    border-left: 5px solid #38B6FF;
     border-radius: 16px;
     box-shadow: 0 8px 22px rgba(16, 42, 67, 0.12);
 }
-
+/* JUDUL RINGKASAN ANALISIS */
 #statistik .ringkasan-statistik h3 {
-    color: #E4BD69 !important;
+    color: #38B6FF !important;
     font-size: 21px;
     font-weight: 800;
     margin-bottom: 12px;
 }
 
+/* ISI RINGKASAN ANALISIS */
 #statistik .ringkasan-statistik > p,
 #statistik #insightStatistik p {
-    color: #F3F6FA !important;
+    color: #F1F5F9 !important;
     font-size: 14px;
     line-height: 1.8;
 }
-
 /* ==========================================
    MODE GELAP STATISTIK
 ========================================== */
@@ -6564,7 +6383,7 @@ body.mode-gelap #statistik {
 }
 
 body.mode-gelap #statistik .statistik-label {
-    color: #55C4C0 !important;
+   color: #38B6FF !important;
 }
 
 body.mode-gelap #statistik .statistik-header h2,
@@ -6585,7 +6404,7 @@ body.mode-gelap #statistik .statistik-grafik {
 }
 
 body.mode-gelap #statistik .statistik-card:hover {
-    border-color: #55C4C0 !important;
+    border-color: #38B6FF !important;
 }
 
 body.mode-gelap #statistik .statistik-icon {
@@ -6598,19 +6417,21 @@ body.mode-gelap #statistik .statistik-grafik h3 {
 }
 
 body.mode-gelap #statistik .statistik-card p {
-    color: #55C4C0 !important;
+    color: #38B6FF !important;
 }
-
 body.mode-gelap #statistik .statistik-card span,
 body.mode-gelap #statistik .statistik-grafik p {
     color: #B8C8D6 !important;
 }
 
 body.mode-gelap #statistik .ringkasan-statistik {
-    background: linear-gradient(120deg, #172B3D, #203F54) !important;
-    border-color: #E4BD69 !important;
+    background: linear-gradient(
+        120deg,
+        #0B1F3A,
+        #173F68
+    ) !important;
+    border-color: #38B6FF !important;
 }
-
 /* ==========================================
    RESPONSIVE TABLET DAN HP
 ========================================== */
@@ -7649,7 +7470,7 @@ body.mode-gelap .hero p.tagline-sikjatim {
     margin: 30px auto;
     padding: 24px;
     background: #183650;
-    border: 1px solid #D6A84B;
+    border: 1px solid #FFAA33;
     border-radius: 14px;
     text-align: left;
 }
@@ -7662,7 +7483,7 @@ body.mode-gelap .hero p.tagline-sikjatim {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #D6A84B;
+    background: #FFAA33;
     color: #102A43;
     font-size: 25px;
     font-weight: bold;
@@ -7757,7 +7578,7 @@ body:not(.mode-gelap) .navbar {
 
 /* AKSEN AMBER ORANGE */
 body:not(.mode-gelap) .navbar a:hover {
-    color: #D6A84B;
+    color: #FFAA33;
 }
 
 /* FOOTER TETAP DIPERTAHANKAN */
@@ -8414,7 +8235,7 @@ body.mode-gelap #tombolTema {
     color: #ffffff;
     font-size: 34px;
     font-weight: 800;
-    border: 4px solid #D6A84B;
+    border: 4px solid #FFAA33;
 }
 
 .profil-saya .about-me h3 {
@@ -8465,25 +8286,30 @@ body.mode-gelap .profil-saya .about-me h3 {
 }
 
 body.mode-gelap .profil-saya .about-me .subtitle-profil {
-    color: #5EEAD4 !important;
+    color: #38B6FF !important;
 }
 
 body.mode-gelap .profil-saya .about-me p:not(.subtitle-profil) {
     color: #CBD5E1 !important;
 }
 
+
 /* ==========================================
    IDENTITAS WARNA BARU SIK-JATIM
-   BLUE NAVY + ORANGE TEGAS
+   NAVY + BLUE + ORANGE + PURPLE
 ========================================== */
 
-
 :root {
-    /* IDENTITAS UTAMA SIK-JATIM */
+    /* IDENTITAS UTAMA */
     --sik-navy: #0B1F3A;
     --sik-blue: #2563EB;
-    --sik-orange: #F28C28;
+    --sik-orange: #FF6D00;
     --sik-orange-light: #FFB45C;
+    --sik-purple: #8B00FF;
+
+    /* VARIASI AKSEN */
+    --sik-purple-light: #B66BFF;
+    --sik-blue-light: #60A5FA;
 
     /* MODE TERANG */
     --sik-light-bg: #F4F7FB;
@@ -8584,4 +8410,2681 @@ body.mode-gelap .navbar {
     background: var(--sik-dark-bg) !important;
     border-bottom: 3px solid var(--sik-orange) !important;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+
+
+/* ==========================================
+   IDENTITAS WARNA FINAL SIK-JATIM
+   NAVY - BLUE - ORANGE - PURPLE
+========================================== */
+
+:root {
+    /* WARNA IDENTITAS */
+    --sik-navy: #0B1F3A;
+    --sik-blue: #2563EB;
+    --sik-orange: #FF6D00;
+    --sik-orange-light: #FFB45C;
+    --sik-purple: #8B00FF;
+
+    /* VARIASI PENDUKUNG */
+    --sik-purple-light: #B66BFF;
+    --sik-blue-light: #60A5FA;
+
+    /* MODE TERANG */
+    --sik-light-bg: #F4F7FB;
+    --sik-light-card: #FFFFFF;
+    --sik-light-text: #1E293B;
+    --sik-light-muted: #64748B;
+
+    /* MODE GELAP */
+    --sik-dark-bg: #081426;
+    --sik-dark-section: #101F35;
+    --sik-dark-card: #172B45;
+    --sik-dark-text: #E2E8F0;
+    --sik-dark-muted: #CBD5E1;
+}
+
+
+/* ==========================================
+   SIK-JATIM - REDESAIN BAGIAN PROFIL
+   NAVY BLUE + ELECTRIC ORANGE
+========================================== */
+
+.profil {
+    background: linear-gradient(
+        135deg,
+        #FFFFFF 0%,
+        #EAF1F8 100%
+    ) !important;
+    color: #1E293B !important;
+    position: relative;
+}
+
+.profil h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+.profil p {
+    color: #475569 !important;
+    line-height: 1.9;
+}
+
+/* MODE GELAP */
+body.mode-gelap .profil {
+    background: linear-gradient(
+        135deg,
+        #12243A 0%,
+        #1B304A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap .profil h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap .profil p {
+    color: #CBD5E1 !important;
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN BAGIAN WILAYAH
+========================================== */
+
+.wilayah {
+    background: linear-gradient(
+        135deg,
+        #EAF1F8 0%,
+        #F8FAFC 55%,
+        #FFF3E8 100%
+    ) !important;
+    color: #1E293B !important;
+}
+
+.wilayah h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+.wilayah > p {
+    color: #475569 !important;
+}
+
+/* KARTU DAN PANEL DI BAGIAN WILAYAH */
+.wilayah .card,
+.wilayah .kartu,
+.wilayah .wilayah-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EA !important;
+    border-top: 3px solid #2563EB !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 22px rgba(11, 31, 58, 0.08) !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap .wilayah {
+    background: linear-gradient(
+        135deg,
+        #0B172A 0%,
+        #12243A 60%,
+        #30243A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap .wilayah h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap .wilayah > p {
+    color: #CBD5E1 !important;
+}
+
+body.mode-gelap .wilayah .card,
+body.mode-gelap .wilayah .kartu,
+body.mode-gelap .wilayah .wilayah-card {
+    background: #1B304A !important;
+    border-color: #344B65 !important;
+    border-top-color: #38BDF8 !important;
+    color: #E2E8F0 !important;
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN BAGIAN STATISTIK
+========================================== */
+
+#statistik {
+    background: linear-gradient(
+        135deg,
+        #EAF1F8 0%,
+        #F8FAFC 55%,
+        #FFF3E8 100%
+    ) !important;
+    color: #1E293B !important;
+}
+
+#statistik h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+#statistik p {
+    color: #475569;
+}
+
+/* PANEL GRAFIK */
+#statistik .grafik-container {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EA !important;
+    border-top: 3px solid #2563EB !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(11, 31, 58, 0.08) !important;
+    padding: 22px !important;
+}
+
+/* JUDUL GRAFIK */
+#statistik .grafik-container h3 {
+    color: #0B1F3A !important;
+}
+
+/* DESKRIPSI GRAFIK */
+#statistik .deskripsi-grafik {
+    color: #64748B !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap #statistik {
+    background: linear-gradient(
+        135deg,
+        #0B172A 0%,
+        #12243A 60%,
+        #30243A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap #statistik h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap #statistik p {
+    color: #CBD5E1;
+}
+
+body.mode-gelap #statistik .grafik-container {
+    background: #1B304A !important;
+    border-color: #344B65 !important;
+    border-top-color: #38BDF8 !important;
+}
+
+body.mode-gelap #statistik .grafik-container h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #statistik .deskripsi-grafik {
+    color: #CBD5E1 !important;
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN PERINGKAT WILAYAH
+========================================== */
+
+#peringkat {
+    background: linear-gradient(
+        135deg,
+        #EAF1F8 0%,
+        #F8FAFC 60%,
+        #FFF3E8 100%
+    ) !important;
+    color: #1E293B !important;
+}
+
+#peringkat h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+#peringkat .card,
+#peringkat .kartu {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EA !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 22px rgba(11, 31, 58, 0.08) !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap #peringkat {
+    background: linear-gradient(
+        135deg,
+        #0B172A 0%,
+        #12243A 60%,
+        #30243A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap #peringkat h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap #peringkat .card,
+body.mode-gelap #peringkat .kartu {
+    background: #1B304A !important;
+    border-color: #344B65 !important;
+    color: #E2E8F0 !important;
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN BAGIAN PETA
+========================================== */
+
+#peta {
+    background: linear-gradient(
+        135deg,
+        #EAF1F8 0%,
+        #F8FAFC 60%,
+        #FFF3E8 100%
+    ) !important;
+    color: #1E293B !important;
+}
+
+#peta h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+#peta .peta-container,
+#peta .map-container,
+#peta .leaflet-container {
+    border: 1px solid #DCE3EA;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(11, 31, 58, 0.10);
+    overflow: hidden;
+}
+
+/* MODE GELAP */
+body.mode-gelap #peta {
+    background: linear-gradient(
+        135deg,
+        #0B172A 0%,
+        #12243A 60%,
+        #30243A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap #peta h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap #peta .peta-container,
+body.mode-gelap #peta .map-container,
+body.mode-gelap #peta .leaflet-container {
+    border-color: #344B65;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN METODOLOGI
+========================================== */
+
+#metodologi {
+    background: linear-gradient(
+        135deg,
+        #EAF1F8 0%,
+        #F8FAFC 60%,
+        #FFF3E8 100%
+    ) !important;
+    color: #1E293B !important;
+}
+
+#metodologi h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+#metodologi > p {
+    color: #475569 !important;
+}
+
+#metodologi .metodologi-item {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EA !important;
+    border-left: 4px solid #FF6D00 !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 6px 18px rgba(11, 31, 58, 0.07) !important;
+}
+
+#metodologi .metodologi-item h3 {
+    color: #0B1F3A !important;
+}
+
+#metodologi .metodologi-item p {
+    color: #64748B !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap #metodologi {
+    background: linear-gradient(
+        135deg,
+        #0B172A 0%,
+        #12243A 60%,
+        #30243A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap #metodologi h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap #metodologi > p {
+    color: #CBD5E1 !important;
+}
+
+body.mode-gelap #metodologi .metodologi-item {
+    background: #1B304A !important;
+    border-color: #344B65 !important;
+    border-left-color: #FF9500 !important;
+}
+
+body.mode-gelap #metodologi .metodologi-item h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #metodologi .metodologi-item p {
+    color: #CBD5E1 !important;
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN SUMBER DATA
+========================================== */
+
+#sumber-data {
+    background: linear-gradient(
+        135deg,
+        #EAF1F8 0%,
+        #F8FAFC 60%,
+        #FFF3E8 100%
+    ) !important;
+    color: #1E293B !important;
+}
+
+#sumber-data h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+#sumber-data > p {
+    color: #475569 !important;
+}
+
+#sumber-data .sumber-data-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EA !important;
+    border-top: 4px solid #FF6D00 !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    box-shadow: 0 8px 24px rgba(11, 31, 58, 0.08) !important;
+}
+
+#sumber-data .sumber-data-card h3 {
+    color: #0B1F3A !important;
+}
+
+#sumber-data .sumber-data-card li {
+    color: #475569 !important;
+    padding: 6px 0;
+}
+
+#sumber-data .sumber-data-card p {
+    color: #64748B !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap #sumber-data {
+    background: linear-gradient(
+        135deg,
+        #0B172A 0%,
+        #12243A 60%,
+        #30243A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap #sumber-data h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap #sumber-data > p {
+    color: #CBD5E1 !important;
+}
+
+body.mode-gelap #sumber-data .sumber-data-card {
+    background: #1B304A !important;
+    border-color: #344B65 !important;
+    border-top-color: #FF9500 !important;
+}
+
+body.mode-gelap #sumber-data .sumber-data-card h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #sumber-data .sumber-data-card li,
+body.mode-gelap #sumber-data .sumber-data-card p {
+    color: #CBD5E1 !important;
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN KESIMPULAN
+   DAN REKOMENDASI
+========================================== */
+
+#kesimpulan {
+    background: linear-gradient(
+        135deg,
+        #EAF1F8 0%,
+        #F8FAFC 60%,
+        #FFF3E8 100%
+    ) !important;
+    color: #1E293B !important;
+}
+
+#kesimpulan h2 {
+    color: #0B1F3A !important;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #FF6D00;
+}
+
+#kesimpulan > p {
+    color: #475569 !important;
+}
+
+/* PANEL KESIMPULAN DAN REKOMENDASI */
+#kesimpulan .kesimpulan-card,
+#kesimpulan .rekomendasi-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EA !important;
+    border-left: 4px solid #FF6D00 !important;
+    border-radius: 14px !important;
+    padding: 22px !important;
+    box-shadow: 0 8px 22px rgba(11, 31, 58, 0.08) !important;
+}
+
+#kesimpulan h3 {
+    color: #0B1F3A !important;
+}
+
+#kesimpulan p,
+#kesimpulan li {
+    color: #475569 !important;
+    line-height: 1.7;
+}
+
+/* MODE GELAP */
+body.mode-gelap #kesimpulan {
+    background: linear-gradient(
+        135deg,
+        #0B172A 0%,
+        #12243A 60%,
+        #30243A 100%
+    ) !important;
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap #kesimpulan h2 {
+    color: #FFFFFF !important;
+    border-bottom-color: #FF6D00;
+}
+
+body.mode-gelap #kesimpulan > p {
+    color: #CBD5E1 !important;
+}
+
+body.mode-gelap #kesimpulan .kesimpulan-card,
+body.mode-gelap #kesimpulan .rekomendasi-card {
+    background: #1B304A !important;
+    border-color: #344B65 !important;
+    border-left-color: #FF9500 !important;
+}
+
+body.mode-gelap #kesimpulan h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #kesimpulan p,
+body.mode-gelap #kesimpulan li {
+    color: #CBD5E1 !important;
+}
+
+/* ==========================================
+   SIK-JATIM - REDESAIN FOOTER
+========================================== */
+
+footer {
+    background: linear-gradient(
+        135deg,
+        #0B1F3A 0%,
+        #12243A 65%,
+        #1B304A 100%
+    ) !important;
+    color: #FFFFFF !important;
+    border-top: 4px solid #FF6D00 !important;
+    padding: 35px 20px !important;
+}
+
+footer h2,
+footer h3,
+footer h4 {
+    color: #FFFFFF !important;
+}
+
+footer p,
+footer span,
+footer li {
+    color: #CBD5E1 !important;
+}
+
+footer a {
+    color: #38BDF8 !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #FF9500 !important;
+}
+
+footer hr {
+    border-color: #344B65 !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap footer {
+    background: linear-gradient(
+        135deg,
+        #071426 0%,
+        #0B1F3A 65%,
+        #12243A 100%
+    ) !important;
+    border-top-color: #FF6D00 !important;
+}
+/* ==========================================
+   FIX FINAL - FOOTER SIK-JATIM
+========================================== */
+
+body:not(.mode-gelap) footer.footer {
+    background: linear-gradient(
+        135deg,
+        #0B1F3A 0%,
+        #12243A 65%,
+        #1B304A 100%
+    ) !important;
+
+    color: #FFFFFF !important;
+    border-top: 4px solid #FF6D00 !important;
+}
+
+body.mode-gelap footer.footer {
+    background: linear-gradient(
+        135deg,
+        #071426 0%,
+        #0B1F3A 65%,
+        #12243A 100%
+    ) !important;
+
+    color: #FFFFFF !important;
+    border-top: 4px solid #FF6D00 !important;
+}
+
+/* ========================================
+   REDESAIN KARTU METODOLOGI SIK-JATIM
+======================================== */
+
+#metodologi .metodologi-item {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE6F2 !important;
+    border-left: 5px solid #FF6D00 !important;
+    border-radius: 14px !important;
+
+    padding: 22px !important;
+    margin-bottom: 18px !important;
+
+    box-shadow: 0 5px 18px rgba(11, 31, 58, 0.07) !important;
+
+    transition: all 0.3s ease !important;
+}
+
+/* JUDUL KARTU */
+#metodologi .metodologi-item h3 {
+    color: #0B1F3A !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    margin-bottom: 12px !important;
+}
+
+/* DESKRIPSI KARTU */
+#metodologi .metodologi-item p {
+    color: #334155 !important;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+}
+
+/* EFEK SAAT KURSOR DIARAHKAN */
+#metodologi .metodologi-item:hover {
+    border-left-color: #FF9500 !important;
+    box-shadow: 0 9px 25px rgba(11, 31, 58, 0.13) !important;
+    transform: translateY(-4px);
+}
+
+/* ========================================
+   METODOLOGI - DARK MODE
+======================================== */
+
+body.mode-gelap #metodologi .metodologi-item {
+    background: #14243A !important;
+    border-color: #29415F !important;
+    border-left-color: #FF6D00 !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20) !important;
+}
+
+body.mode-gelap #metodologi .metodologi-item h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #metodologi .metodologi-item p {
+    color: #D5E3F0 !important;
+}
+
+body.mode-gelap #metodologi .metodologi-item:hover {
+    border-left-color: #FF9500 !important;
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* ========================================
+   REDESAIN JUDUL METODOLOGI
+======================================== */
+
+#metodologi > h2 {
+    color: #0B1F3A !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+
+    position: relative;
+    padding-bottom: 16px !important;
+    margin-bottom: 20px !important;
+}
+
+/* AKSEN ORANYE DI BAWAH JUDUL */
+#metodologi > h2::after {
+    content: "";
+    display: block;
+
+    width: 75px;
+    height: 4px;
+
+    background: #FF6D00;
+    border-radius: 10px;
+
+    margin: 12px auto 0;
+}
+
+/* DESKRIPSI METODOLOGI */
+#metodologi > p {
+    color: #475569 !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+
+    max-width: 750px;
+    margin: 0 auto 30px !important;
+}
+
+/* DARK MODE */
+body.mode-gelap #metodologi > h2 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #metodologi > p {
+    color: #D5E3F0 !important;
+}
+
+/* ========================================
+   PENGATURAN JARAK KARTU METODOLOGI
+======================================== */
+
+#metodologi .metodologi-item {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto 20px !important;
+}
+
+/* KARTU TERAKHIR */
+#metodologi .metodologi-item:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* RESPONSIVE UNTUK LAYAR KECIL */
+@media (max-width: 768px) {
+    #metodologi .metodologi-item {
+        padding: 18px !important;
+        margin-bottom: 15px !important;
+    }
+
+    #metodologi > h2 {
+        font-size: 23px !important;
+    }
+
+    #metodologi > p {
+        font-size: 14px !important;
+    }
+}
+
+/* ========================================
+   HOVER EFFECT KARTU METODOLOGI
+======================================== */
+
+#metodologi .metodologi-item {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease !important;
+}
+
+#metodologi .metodologi-item:hover {
+    transform: translateY(-5px) !important;
+
+    box-shadow:
+        0 12px 28px rgba(11, 31, 58, 0.14) !important;
+
+    border-left-color: #FF9500 !important;
+}
+
+/* HOVER MODE GELAP */
+body.mode-gelap #metodologi .metodologi-item:hover {
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.35) !important;
+
+    border-left-color: #FF9500 !important;
+}
+
+/* ========================================
+   PENEGASAN JUDUL KARTU METODOLOGI
+======================================== */
+
+#metodologi .metodologi-item h3 {
+    color: #0B1F3A !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    line-height: 1.5 !important;
+
+    padding-bottom: 9px;
+    margin-bottom: 12px !important;
+
+    border-bottom: 1px solid #E2EAF3;
+}
+
+/* AKSEN JUDUL MODE GELAP */
+body.mode-gelap #metodologi .metodologi-item h3 {
+    color: #FFFFFF !important;
+    border-bottom-color: #29415F;
+}
+
+/* ========================================
+   REDESAIN SUMBER DATA SIK-JATIM
+======================================== */
+
+#sumber-data .sumber-data-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE6F2 !important;
+    border-top: 5px solid #2563EB !important;
+    border-radius: 15px !important;
+
+    padding: 25px !important;
+    margin-top: 25px !important;
+
+    box-shadow: 0 6px 20px rgba(11, 31, 58, 0.07) !important;
+
+    transition: all 0.3s ease !important;
+    box-sizing: border-box;
+}
+
+/* JUDUL KARTU */
+#sumber-data .sumber-data-card h3 {
+    color: #0B1F3A !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    margin-bottom: 18px !important;
+
+    border-bottom: 1px solid #E2EAF3;
+    padding-bottom: 12px;
+}
+
+/* DAFTAR INFORMASI */
+#sumber-data .sumber-data-card ul {
+    padding-left: 22px !important;
+    margin-bottom: 20px !important;
+}
+
+#sumber-data .sumber-data-card li {
+    color: #334155 !important;
+    font-size: 15px !important;
+    line-height: 2 !important;
+}
+
+/* INFORMASI DOKUMEN */
+#sumber-data .sumber-data-card p {
+    color: #475569 !important;
+    background: #F4F7FB !important;
+    border-left: 4px solid #FF6D00;
+
+    padding: 13px 16px !important;
+    border-radius: 7px;
+
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+}
+
+/* EFEK HOVER */
+#sumber-data .sumber-data-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(11, 31, 58, 0.12) !important;
+    border-top-color: #FF6D00 !important;
+}
+
+/* ========================================
+   SUMBER DATA - DARK MODE
+======================================== */
+
+body.mode-gelap #sumber-data .sumber-data-card {
+    background: #14243A !important;
+    border-color: #29415F !important;
+    border-top-color: #2563EB !important;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* JUDUL KARTU */
+body.mode-gelap #sumber-data .sumber-data-card h3 {
+    color: #FFFFFF !important;
+    border-bottom-color: #29415F !important;
+}
+
+/* DAFTAR INFORMASI */
+body.mode-gelap #sumber-data .sumber-data-card li {
+    color: #D5E3F0 !important;
+}
+
+/* INFORMASI DOKUMEN */
+body.mode-gelap #sumber-data .sumber-data-card p {
+    color: #D5E3F0 !important;
+    background: #1C304A !important;
+    border-left-color: #FF6D00 !important;
+}
+
+/* HOVER MODE GELAP */
+body.mode-gelap #sumber-data .sumber-data-card:hover {
+    border-top-color: #FF9500 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ========================================
+   JUDUL DAN DESKRIPSI SUMBER DATA
+======================================== */
+
+#sumber-data > h2 {
+    color: #0B1F3A !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+
+    padding-bottom: 16px !important;
+    margin-bottom: 20px !important;
+
+    position: relative;
+}
+
+/* GARIS AKSEN ORANYE */
+#sumber-data > h2::after {
+    content: "";
+    display: block;
+
+    width: 75px;
+    height: 4px;
+
+    background: #FF6D00;
+    border-radius: 10px;
+
+    margin: 12px auto 0;
+}
+
+/* DESKRIPSI */
+#sumber-data > p {
+    color: #475569 !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+
+    max-width: 750px;
+    margin: 0 auto 25px !important;
+}
+
+/* DARK MODE */
+body.mode-gelap #sumber-data > h2 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #sumber-data > p {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #sumber-data > h2 {
+        font-size: 23px !important;
+    }
+
+    #sumber-data > p {
+        font-size: 14px !important;
+    }
+}
+
+/* ========================================
+   PENYEMPURNAAN DAFTAR SUMBER DATA
+======================================== */
+
+#sumber-data .sumber-data-card ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 0 22px !important;
+}
+
+#sumber-data .sumber-data-card li {
+    position: relative;
+    padding: 11px 14px 11px 38px !important;
+    margin-bottom: 9px !important;
+
+    background: #F4F7FB;
+    border: 1px solid #E2EAF3;
+    border-radius: 8px;
+
+    color: #334155 !important;
+    line-height: 1.6 !important;
+}
+
+/* AKSEN ORANYE */
+#sumber-data .sumber-data-card li::before {
+    content: "✓";
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #FF6D00;
+    font-weight: 800;
+}
+
+/* DARK MODE */
+body.mode-gelap #sumber-data .sumber-data-card li {
+    background: #1C304A;
+    border-color: #29415F;
+    color: #D5E3F0 !important;
+}
+
+body.mode-gelap #sumber-data .sumber-data-card li::before {
+    color: #FF9500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #sumber-data .sumber-data-card li {
+        padding: 10px 12px 10px 35px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* ========================================
+   PENEGASAN INFORMASI DOKUMEN SUMBER
+======================================== */
+
+#sumber-data .sumber-data-card > p {
+    position: relative;
+    padding: 16px 18px !important;
+
+    border-left: 5px solid #FF6D00 !important;
+    border-radius: 8px !important;
+
+    font-weight: 600 !important;
+    line-height: 1.8 !important;
+}
+
+/* TEKS DOKUMEN MODE TERANG */
+#sumber-data .sumber-data-card > p {
+    background: #FFF4E8 !important;
+    color: #0B1F3A !important;
+}
+
+/* TEKS DOKUMEN MODE GELAP */
+body.mode-gelap #sumber-data .sumber-data-card > p {
+    background: #1C304A !important;
+    color: #FFFFFF !important;
+    border-left-color: #FF9500 !important;
+}
+
+/* ========================================
+   RESPONSIVE KARTU SUMBER DATA
+======================================== */
+
+@media (max-width: 768px) {
+
+    #sumber-data .sumber-data-card {
+        padding: 18px !important;
+        margin-top: 20px !important;
+        border-radius: 12px !important;
+    }
+
+    #sumber-data .sumber-data-card h3 {
+        font-size: 17px !important;
+        line-height: 1.5 !important;
+    }
+
+    #sumber-data .sumber-data-card li {
+        font-size: 13px !important;
+        line-height: 1.7 !important;
+    }
+
+    #sumber-data .sumber-data-card > p {
+        font-size: 13px !important;
+        padding: 13px !important;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ========================================
+   REDESAIN KESIMPULAN DAN REKOMENDASI
+======================================== */
+
+#kesimpulan .kesimpulan-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE6F2 !important;
+    border-radius: 15px !important;
+
+    padding: 25px !important;
+    margin: 20px auto !important;
+
+    box-shadow: 0 6px 20px rgba(11, 31, 58, 0.07) !important;
+
+    box-sizing: border-box;
+    transition: all 0.3s ease !important;
+}
+
+/* KARTU KESIMPULAN */
+#kesimpulan .kesimpulan-card:first-of-type {
+    border-left: 5px solid #2563EB !important;
+}
+
+/* KARTU REKOMENDASI */
+#kesimpulan .kesimpulan-card:last-of-type {
+    border-left: 5px solid #FF6D00 !important;
+}
+
+/* JUDUL KARTU */
+#kesimpulan .kesimpulan-card h3 {
+    color: #0B1F3A !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+
+    padding-bottom: 12px;
+    margin-bottom: 15px !important;
+
+    border-bottom: 1px solid #E2EAF3;
+}
+
+/* PARAGRAF KESIMPULAN */
+#kesimpulan .kesimpulan-card p {
+    color: #334155 !important;
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+}
+
+/* HOVER KARTU */
+#kesimpulan .kesimpulan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(11, 31, 58, 0.12) !important;
+}
+
+/* ========================================
+   KESIMPULAN DAN REKOMENDASI - DARK MODE
+======================================== */
+
+body.mode-gelap #kesimpulan .kesimpulan-card {
+    background: #14243A !important;
+    border-color: #29415F !important;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* KARTU KESIMPULAN */
+body.mode-gelap #kesimpulan .kesimpulan-card:first-of-type {
+    border-left-color: #38BDF8 !important;
+}
+
+/* KARTU REKOMENDASI */
+body.mode-gelap #kesimpulan .kesimpulan-card:last-of-type {
+    border-left-color: #FF9500 !important;
+}
+
+/* JUDUL KARTU */
+body.mode-gelap #kesimpulan .kesimpulan-card h3 {
+    color: #FFFFFF !important;
+    border-bottom-color: #29415F !important;
+}
+
+/* PARAGRAF */
+body.mode-gelap #kesimpulan .kesimpulan-card p {
+    color: #D5E3F0 !important;
+}
+
+/* HOVER */
+body.mode-gelap #kesimpulan .kesimpulan-card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ========================================
+   REDESAIN DAFTAR REKOMENDASI
+======================================== */
+
+#kesimpulan .kesimpulan-card ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#kesimpulan .kesimpulan-card li {
+    position: relative;
+
+    background: #F4F7FB;
+    border: 1px solid #E2EAF3;
+    border-radius: 9px;
+
+    padding: 13px 15px 13px 42px !important;
+    margin-bottom: 11px !important;
+
+    color: #334155 !important;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+}
+
+/* PENANDA REKOMENDASI */
+#kesimpulan .kesimpulan-card li::before {
+    content: "✓";
+
+    position: absolute;
+    left: 15px;
+    top: 13px;
+
+    color: #FF6D00;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+/* DARK MODE */
+body.mode-gelap #kesimpulan .kesimpulan-card li {
+    background: #1C304A;
+    border-color: #29415F;
+    color: #D5E3F0 !important;
+}
+
+body.mode-gelap #kesimpulan .kesimpulan-card li::before {
+    color: #FF9500;
+}
+
+/* JARAK ITEM TERAKHIR */
+#kesimpulan .kesimpulan-card li:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #kesimpulan .kesimpulan-card li {
+        padding: 11px 12px 11px 38px !important;
+        font-size: 13px !important;
+    }
+}
+/* ========================================
+   REDESAIN JUDUL KESIMPULAN
+======================================== */
+
+#kesimpulan > h2 {
+    color: #0B1F3A !important;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    position: relative;
+    padding-bottom: 14px;
+}
+
+/* GARIS AKSEN ORANYE */
+#kesimpulan > h2::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 4px;
+    background: #FF6D00;
+    border-radius: 5px;
+    margin: 12px auto 0;
+}
+
+/* DARK MODE */
+body.mode-gelap #kesimpulan > h2 {
+    color: #FFFFFF !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #kesimpulan > h2 {
+        font-size: 22px;
+    }
+}
+/* ========================================
+   REDESAIN TEKS KESIMPULAN
+======================================== */
+
+#kesimpulan .kesimpulan-card p {
+    color: #334155 !important;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: justify;
+    margin-top: 12px;
+}
+
+/* DARK MODE */
+body.mode-gelap #kesimpulan .kesimpulan-card p {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #kesimpulan .kesimpulan-card p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+/* ========================================
+   PENYESUAIAN TATA LETAK KARTU KESIMPULAN
+======================================== */
+
+#kesimpulan .kesimpulan-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 22px;
+    padding: 25px;
+}
+
+/* JUDUL DI DALAM KARTU */
+#kesimpulan .kesimpulan-card h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* DARK MODE */
+body.mode-gelap #kesimpulan .kesimpulan-card {
+    background: #14243A;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #kesimpulan .kesimpulan-card {
+        padding: 18px;
+        margin-top: 16px;
+    }
+}
+
+/* ========================================
+   REDESAIN BAGIAN ANALISIS KEBENCANAAN
+======================================== */
+
+#analisis {
+    background: #F4F7FB;
+    border-radius: 18px;
+    padding: 35px 25px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis {
+    background: #101D30;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis {
+        padding: 22px 15px;
+        border-radius: 13px;
+    }
+}
+
+/* ========================================
+   REDESAIN JUDUL ANALISIS KEBENCANAAN
+======================================== */
+
+#analisis > h2 {
+    color: #0B1F3A !important;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    padding-bottom: 14px;
+    position: relative;
+}
+
+/* GARIS AKSEN ORANYE */
+#analisis > h2::after {
+    content: "";
+    display: block;
+    width: 85px;
+    height: 4px;
+    background: #FF6D00;
+    border-radius: 5px;
+    margin: 13px auto 0;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis > h2 {
+    color: #FFFFFF !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis > h2 {
+        font-size: 23px;
+    }
+}
+
+/* ========================================
+   REDESAIN PANEL PETA PERSEBARAN
+======================================== */
+
+#analisis .peta-container {
+    background: #FFFFFF;
+    border: 1px solid #DCE6F0;
+    border-top: 4px solid #2563EB;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 5px 18px rgba(11, 31, 58, 0.07);
+    box-sizing: border-box;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .peta-container {
+    background: #14243A;
+    border-color: #29415F;
+    border-top-color: #38BDF8;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .peta-container {
+        padding: 16px;
+        margin: 18px 0;
+    }
+}
+
+/* ========================================
+   REDESAIN JUDUL DAN DESKRIPSI PETA
+======================================== */
+
+#analisis .peta-container > h3 {
+    color: #0B1F3A !important;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+#analisis .peta-container > p {
+    color: #475569 !important;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 22px;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .peta-container > h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #analisis .peta-container > p {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .peta-container > h3 {
+        font-size: 18px;
+    }
+
+    #analisis .peta-container > p {
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   REDESAIN GAMBAR PETA JAWA TIMUR
+======================================== */
+
+#analisis #petaBencana {
+    background: #F4F7FB;
+    border: 1px solid #DCE6F0;
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 180px;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: center;
+}
+
+#analisis #petaBencana img {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis #petaBencana {
+    background: #1C304A;
+    border-color: #29415F;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis #petaBencana {
+        padding: 8px;
+        min-height: 120px;
+    }
+}
+
+/* ========================================
+   REDESAIN LEGENDA INTENSITAS PETA
+======================================== */
+
+#analisis .legenda-peta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin: 20px 0 25px;
+}
+
+#analisis .legenda-peta span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #F4F7FB;
+    border: 1px solid #DCE6F0;
+    border-radius: 9px;
+    padding: 10px 15px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#analisis .legenda-peta i {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .legenda-peta span {
+    background: #1C304A;
+    border-color: #29415F;
+    color: #D5E3F0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .legenda-peta {
+        gap: 8px;
+    }
+
+    #analisis .legenda-peta span {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   REDESAIN PANEL KETERANGAN KLASIFIKASI
+======================================== */
+
+#analisis .keterangan-klasifikasi {
+    background: #F4F7FB;
+    border: 1px solid #DCE6F0;
+    border-left: 4px solid #FF6D00;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 25px;
+    box-sizing: border-box;
+}
+
+#analisis .keterangan-klasifikasi > h4 {
+    color: #0B1F3A !important;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+#analisis .keterangan-klasifikasi > p {
+    color: #475569 !important;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 18px;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .keterangan-klasifikasi {
+    background: #1C304A;
+    border-color: #29415F;
+    border-left-color: #FF9500;
+}
+
+body.mode-gelap #analisis .keterangan-klasifikasi > h4 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #analisis .keterangan-klasifikasi > p {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .keterangan-klasifikasi {
+        padding: 16px;
+    }
+
+    #analisis .keterangan-klasifikasi > h4 {
+        font-size: 15px;
+    }
+}
+
+/* ========================================
+   REDESAIN ITEM KLASIFIKASI INTENSITAS
+======================================== */
+
+#analisis .item-klasifikasi {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: #FFFFFF;
+    border: 1px solid #DCE6F0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 11px;
+    box-sizing: border-box;
+}
+
+/* PENANDA WARNA */
+#analisis .warna-klasifikasi {
+    display: block;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border-radius: 5px;
+    margin-top: 4px;
+}
+
+/* JUDUL KATEGORI */
+#analisis .item-klasifikasi strong {
+    display: block;
+    color: #0B1F3A;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* DESKRIPSI KATEGORI */
+#analisis .item-klasifikasi p {
+    color: #475569 !important;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .item-klasifikasi {
+    background: #14243A;
+    border-color: #29415F;
+}
+
+body.mode-gelap #analisis .item-klasifikasi strong {
+    color: #FFFFFF;
+}
+
+body.mode-gelap #analisis .item-klasifikasi p {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .item-klasifikasi {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    #analisis .item-klasifikasi strong {
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   REDESAIN SUMBER DAN METODOLOGI
+======================================== */
+
+#analisis .sumber-klasifikasi {
+    background: #FFF4E8;
+    border: 1px solid #F5D7B8;
+    border-left: 4px solid #FF6D00;
+    border-radius: 10px;
+    padding: 17px;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+#analisis .sumber-klasifikasi > strong {
+    display: block;
+    color: #0B1F3A;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+#analisis .sumber-klasifikasi p {
+    color: #475569 !important;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 8px 0;
+}
+
+/* TAUTAN REFERENSI */
+#analisis .sumber-klasifikasi a {
+    color: #1D4ED8 !important;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#analisis .sumber-klasifikasi a:hover {
+    color: #FF6D00 !important;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .sumber-klasifikasi {
+    background: #26364A;
+    border-color: #5A4633;
+    border-left-color: #FF9500;
+}
+
+body.mode-gelap #analisis .sumber-klasifikasi > strong {
+    color: #FFFFFF;
+}
+
+body.mode-gelap #analisis .sumber-klasifikasi p {
+    color: #D5E3F0 !important;
+}
+
+body.mode-gelap #analisis .sumber-klasifikasi a {
+    color: #7DD3FC !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .sumber-klasifikasi {
+        padding: 14px;
+    }
+
+    #analisis .sumber-klasifikasi p {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   REDESAIN PARAGRAF PENGANTAR ANALISIS
+======================================== */
+
+#analisis > p {
+    max-width: 850px;
+    margin: 30px auto 25px;
+    color: #475569 !important;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis > p {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis > p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 22px auto;
+    }
+}
+
+/* ========================================
+   REDESAIN KARTU ANALISIS
+======================================== */
+
+#analisis .analysis-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+#analisis .analysis-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE6F0;
+    border-top: 4px solid #2563EB;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 5px 16px rgba(11, 31, 58, 0.06);
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#analisis .analysis-card:nth-child(2) {
+    border-top-color: #38BDF8;
+}
+
+#analisis .analysis-card:nth-child(3) {
+    border-top-color: #FF6D00;
+}
+
+#analisis .analysis-card h3 {
+    color: #0B1F3A !important;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+#analisis .analysis-card p {
+    color: #475569 !important;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+#analisis .analysis-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(11, 31, 58, 0.11);
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .analysis-card {
+    background: #14243A;
+    border-color: #29415F;
+    border-top-color: #2563EB;
+}
+
+body.mode-gelap #analisis .analysis-card:nth-child(2) {
+    border-top-color: #38BDF8;
+}
+
+body.mode-gelap #analisis .analysis-card:nth-child(3) {
+    border-top-color: #FF9500;
+}
+
+body.mode-gelap #analisis .analysis-card h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #analisis .analysis-card p {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .analysis-cards {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    #analisis .analysis-card {
+        padding: 18px;
+    }
+}
+
+/* ========================================
+   REDESAIN PANEL GRAFIK ANALISIS
+======================================== */
+
+#analisis .grafik-container {
+    background: #FFFFFF;
+    border: 1px solid #DCE6F0;
+    border-top: 4px solid #2563EB;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 25px 0;
+    box-shadow: 0 5px 18px rgba(11, 31, 58, 0.06);
+    box-sizing: border-box;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .grafik-container {
+    background: #14243A;
+    border-color: #29415F;
+    border-top-color: #38BDF8;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .grafik-container {
+        padding: 16px;
+        margin: 18px 0;
+    }
+}
+
+/* ========================================
+   REDESAIN JUDUL DAN DESKRIPSI GRAFIK
+======================================== */
+
+#analisis .grafik-container > h3 {
+    color: #0B1F3A !important;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+#analisis .grafik-container > .deskripsi-grafik {
+    color: #64748B !important;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 22px;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .grafik-container > h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #analisis .grafik-container > .deskripsi-grafik {
+    color: #D5E3F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .grafik-container > h3 {
+        font-size: 16px;
+    }
+
+    #analisis .grafik-container > .deskripsi-grafik {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   PENYESUAIAN AREA GRAFIK DISTRIBUSI
+======================================== */
+
+#analisis #chartJenis,
+#analisis #chartWilayah {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+/* MENCEGAH KONTEN GRAFIK MELEBIHI PANEL */
+#analisis .grafik-container {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis #chartJenis,
+    #analisis #chartWilayah {
+        max-width: 100%;
+    }
+}
+
+/* ========================================
+   REDESAIN PANEL HEATMAP INTENSITAS BENCANA
+======================================== */
+
+#analisis .grafik-container.visualisasi-baru {
+    border-top-color: #38BDF8;
+    background: #FFFFFF;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .grafik-container.visualisasi-baru {
+    background: #14243A;
+    border-top-color: #38BDF8;
+}
+
+/* AREA PEMBUNGKUS HEATMAP */
+#analisis .heatmap-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px;
+    background: #F4F7FB;
+    border: 1px solid #DCE6F0;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* DARK MODE HEATMAP */
+body.mode-gelap #analisis .heatmap-wrapper {
+    background: #1C304A;
+    border-color: #29415F;
+}
+
+/* AREA ISI HEATMAP */
+#analisis #heatmapBencana {
+    width: 100%;
+    min-width: 650px;
+    box-sizing: border-box;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .heatmap-wrapper {
+        padding: 8px;
+    }
+
+    #analisis #heatmapBencana {
+        min-width: 600px;
+    }
+}
+
+/* ========================================
+   REDESAIN PANEL BUBBLE CHART
+======================================== */
+
+#analisis .bubble-chart-wrapper {
+    width: 100%;
+    min-width: 0;
+    min-height: 350px;
+    padding: 15px;
+    background: #F4F7FB;
+    border: 1px solid #DCE6F0;
+    border-radius: 10px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* CANVAS BUBBLE CHART */
+#analisis #bubbleBencana {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* DARK MODE */
+body.mode-gelap #analisis .bubble-chart-wrapper {
+    background: #1C304A;
+    border-color: #29415F;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #analisis .bubble-chart-wrapper {
+        min-height: 280px;
+        padding: 8px;
+    }
+}
+
+/* ========================================
+   REDESAIN BACKGROUND BERANDA
+======================================== */
+
+#beranda {
+    background: linear-gradient(
+        135deg,
+        #0B1F3A 0%,
+        #12345A 55%,
+        #1D4E7A 100%
+    );
+    border-radius: 18px;
+    padding: 75px 35px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+/* AKSEN CAHAYA */
+#beranda::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: rgba(56, 189, 248, 0.10);
+    border-radius: 50%;
+    top: -100px;
+    right: -70px;
+    pointer-events: none;
+}
+
+#beranda::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: rgba(255, 109, 0, 0.08);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -60px;
+    pointer-events: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #beranda {
+        padding: 55px 20px;
+        border-radius: 13px;
+    }
+}
+
+/* ========================================
+   REDESAIN KONTEN UTAMA BERANDA
+======================================== */
+
+#beranda .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #beranda .hero-content {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   REDESAIN SUBTITLE BERANDA
+======================================== */
+
+#beranda .hero-content > .subtitle {
+    display: inline-block;
+    color: #FFB15C !important;
+    background: rgba(255, 149, 0, 0.12);
+    border: 1px solid rgba(255, 149, 0, 0.35);
+    border-radius: 30px;
+    padding: 9px 18px;
+    margin: 0 0 22px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #beranda .hero-content > .subtitle {
+        font-size: 10px;
+        letter-spacing: 1px;
+        padding: 8px 13px;
+    }
+}
+
+/* ========================================
+   REDESAIN JUDUL UTAMA BERANDA
+======================================== */
+
+#beranda .hero-content h1 {
+    color: #FFFFFF !important;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+    margin: 0 0 22px;
+}
+
+/* AKSEN NAMA KEBENCANAAN JAWA TIMUR */
+#beranda .hero-content h1 span {
+    display: block;
+    color: #38BDF8 !important;
+    margin-top: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #beranda .hero-content h1 {
+        font-size: clamp(29px, 8vw, 38px);
+        letter-spacing: -0.5px;
+    }
+}
+
+/* ========================================
+   REDESAIN DESKRIPSI BERANDA
+======================================== */
+
+#beranda .hero-description {
+    max-width: 700px;
+    color: #D5E3F0 !important;
+    font-size: 16px;
+    line-height: 1.9;
+    font-weight: 400;
+    text-align: center;
+    margin: 0 auto 25px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #beranda .hero-description {
+        font-size: 14px;
+        line-height: 1.8;
+        padding: 0 5px;
+    }
+}
+/* ==========================================
+   SIK-JATIM - TOMBOL HAMBURGER
+========================================== */
+
+.hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* ==========================================
+   REDESAIN NAVBAR SIK-JATIM
+   NAVY + BLUE + ORANGE + PURPLE
+========================================== */
+
+.navbar {
+    background: var(--sik-navy) !important;
+    color: #FFFFFF !important;
+    border-bottom: 3px solid var(--sik-orange) !important;
+    box-shadow: 0 5px 20px rgba(11, 31, 58, 0.22);
+}
+
+/* LOGO DAN IDENTITAS */
+.navbar .logo h2,
+.navbar .logo-teks strong {
+    color: #FFFFFF !important;
+}
+
+.navbar .logo p,
+.navbar .logo-teks small {
+    color: #CBD5E1 !important;
+}
+
+/* MENU NAVIGASI */
+.navbar nav a {
+    color: #FFFFFF !important;
+    transition: all 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active,
+.navbar nav a[aria-current="page"] {
+    color: var(--sik-orange) !important;
+}
+
+/* TOMBOL MODE */
+.navbar #tombolTema {
+    background: var(--sik-blue) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--sik-orange) !important;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.navbar #tombolTema:hover {
+    background: var(--sik-orange) !important;
+    color: var(--sik-navy) !important;
+}
+
+/* TOMBOL HAMBURGER */
+.navbar .hamburger {
+    color: #FFFFFF !important;
+}
+
+.navbar .hamburger:hover {
+    color: var(--sik-orange) !important;
+}
+
+/* ==========================================
+   REDESAIN NAVBAR SIK-JATIM
+   NAVY + BLUE + ORANGE + PURPLE
+========================================== */
+
+.navbar {
+    background: var(--sik-navy) !important;
+    color: #FFFFFF !important;
+    border-bottom: 3px solid var(--sik-orange) !important;
+    box-shadow: 0 5px 20px rgba(11, 31, 58, 0.22);
+}
+
+/* LOGO DAN IDENTITAS */
+.navbar .logo h2,
+.navbar .logo-teks strong {
+    color: #FFFFFF !important;
+}
+
+.navbar .logo p,
+.navbar .logo-teks small {
+    color: #CBD5E1 !important;
+}
+
+/* MENU NAVIGASI */
+.navbar nav a {
+    color: #FFFFFF !important;
+    transition: all 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active,
+.navbar nav a[aria-current="page"] {
+    color: var(--sik-orange) !important;
+}
+
+/* TOMBOL MODE */
+.navbar #tombolTema {
+    background: var(--sik-blue) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--sik-orange) !important;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.navbar #tombolTema:hover {
+    background: var(--sik-orange) !important;
+    color: var(--sik-navy) !important;
+}
+
+/* TOMBOL HAMBURGER */
+.navbar .hamburger {
+    color: #FFFFFF !important;
+}
+
+.navbar .hamburger:hover {
+    color: var(--sik-orange) !important;
+}
+
+/* ==========================================
+   REDESAIN HERO SECTION SIK-JATIM
+   NAVY - BLUE - ORANGE - PURPLE
+========================================== */
+
+/* BACKGROUND HERO */
+.hero {
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(139, 0, 255, 0.20),
+            transparent 32%
+        ),
+        linear-gradient(
+            120deg,
+            #0B1F3A 0%,
+            #123B64 55%,
+            #2563EB 100%
+        ) !important;
+
+    border-radius: 0 0 24px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ORNAMEN DEKORATIF */
+.hero::before {
+    background: rgba(255, 109, 0, 0.12) !important;
+    box-shadow: 0 0 80px rgba(139, 0, 255, 0.12);
+}
+
+.hero::after {
+    border-color: rgba(96, 165, 250, 0.15) !important;
+}
+
+/* BADGE INFORMASI KEBENCANAAN */
+.hero .subtitle {
+    color: #FF6D00 !important;
+    -webkit-text-fill-color: #FF6D00 !important;
+    background: rgba(11, 31, 58, 0.72) !important;
+    border: 1px solid rgba(255, 109, 0, 0.75);
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* JUDUL UTAMA */
+.hero h1 {
+    color: #FFFFFF !important;
+    font-weight: 900;
+}
+
+/* JUDUL BERWARNA */
+.hero h1 span {
+    color: #60A5FA !important;
+    -webkit-text-fill-color: #60A5FA !important;
+}
+
+/* DESKRIPSI */
+.hero .hero-description {
+    color: #E2E8F0 !important;
+}
+
+/* TAGLINE */
+.hero .hero-tagline {
+    color: #FFB45C !important;
+}
+
+/* TOMBOL JELAJAHI DATA */
+.hero .btn {
+    background: #FF6D00 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #FF6D00 !important;
+    border-radius: 10px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(255, 109, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+.hero .btn:hover {
+    background: #FFB45C !important;
+    border-color: #FFB45C !important;
+    color: #0B1F3A !important;
+    transform: translateY(-4px);
+}
+
+/* PETA JAWA TIMUR */
+.hero-map-image {
+    filter:
+        drop-shadow(0 0 18px rgba(37, 99, 235, 0.35))
+        drop-shadow(0 0 12px rgba(139, 0, 255, 0.15));
+}
+
+/* ==========================================
+   REDESAIN KARTU STATISTIK SIK-JATIM
+   NAVY + BLUE + ORANGE + PURPLE
+========================================== */
+
+/* AREA STATISTIK */
+#statistik {
+    background: #F4F7FB !important;
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+/* JUDUL STATISTIK */
+#statistik > h2 {
+    color: #0B1F3A !important;
+    font-weight: 900;
+}
+
+/* KARTU STATISTIK */
+#statistik .cards .card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-top: 4px solid #2563EB !important;
+    border-radius: 18px !important;
+    padding: 25px !important;
+    box-shadow: 0 8px 25px rgba(11, 31, 58, 0.07) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* AKSEN BERBEDA SETIAP KARTU */
+#statistik .cards .card:nth-child(1) {
+    border-top-color: #2563EB !important;
+}
+
+#statistik .cards .card:nth-child(2) {
+    border-top-color: #FF6D00 !important;
+}
+
+#statistik .cards .card:nth-child(3) {
+    border-top-color: #8B00FF !important;
+}
+
+/* EFEK HOVER */
+#statistik .cards .card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(11, 31, 58, 0.13) !important;
+}
+
+/* JUDUL KARTU */
+#statistik .cards .card h3 {
+    color: #0B1F3A !important;
+    font-weight: 800 !important;
+}
+
+/* ANGKA KARTU */
+#statistik .cards .card p {
+    color: #2563EB !important;
+    font-weight: 900 !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap #statistik {
+    background: #081426 !important;
+}
+
+body.mode-gelap #statistik .cards .card {
+    background: #172B45 !important;
+    border-color: #30445F !important;
+}
+
+body.mode-gelap #statistik .cards .card h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap #statistik .cards .card p {
+    color: #60A5FA !important;
+}
+
+/* ==========================================
+   REDESAIN GRAFIK DAN VISUALISASI SIK-JATIM
+   NAVY + BLUE + ORANGE + PURPLE
+========================================== */
+
+/* CONTAINER GRAFIK */
+.grafik-container,
+.visualisasi-baru {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 25px rgba(11, 31, 58, 0.07) !important;
+    transition: all 0.3s ease;
+}
+
+/* AKSEN GRAFIK */
+.grafik-container:hover,
+.visualisasi-baru:hover {
+    border-color: rgba(37, 99, 235, 0.45) !important;
+    box-shadow: 0 14px 30px rgba(11, 31, 58, 0.12) !important;
+}
+
+/* JUDUL GRAFIK */
+.grafik-container h3,
+.visualisasi-baru h3 {
+    color: #0B1F3A !important;
+    font-weight: 800 !important;
+}
+
+/* DESKRIPSI GRAFIK */
+.deskripsi-grafik {
+    color: #64748B !important;
+    line-height: 1.7;
+}
+
+/* LABEL GRAFIK */
+.chart-label {
+    color: #1E293B !important;
+    font-weight: 600;
+}
+
+/* ANGKA GRAFIK */
+.chart-number {
+    color: #FF6D00 !important;
+    font-weight: 800;
+}
+
+/* LATAR BATANG GRAFIK */
+.chart-track {
+    background: #E8EDF5 !important;
+    border-radius: 20px;
+}
+
+/* ISI BATANG GRAFIK */
+.chart-fill {
+    background: linear-gradient(
+        90deg,
+        #2563EB,
+        #8B00FF,
+        #FF6D00
+    ) !important;
+    border-radius: 20px;
+}
+
+/* BUBBLE CHART */
+.bubble-chart-wrapper {
+    background: linear-gradient(
+        145deg,
+        rgba(37, 99, 235, 0.06),
+        rgba(139, 0, 255, 0.07),
+        rgba(255, 109, 0, 0.04)
+    ) !important;
+    border: 1px solid rgba(139, 0, 255, 0.25) !important;
+    border-radius: 16px !important;
+}
+
+.bubble-chart-wrapper:hover {
+    border-color: #8B00FF !important;
+    box-shadow: 0 8px 22px rgba(139, 0, 255, 0.12);
+}
+
+/* HEATMAP */
+.heatmap-table th {
+    background: #0B1F3A !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.heatmap-table td:first-child {
+    background: #12243A !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(37, 99, 235, 0.3) !important;
+}
+
+.heatmap-legend {
+    color: #1E293B !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap .grafik-container,
+body.mode-gelap .visualisasi-baru {
+    background: #172B45 !important;
+    border-color: #30445F !important;
+}
+
+body.mode-gelap .grafik-container h3,
+body.mode-gelap .visualisasi-baru h3 {
+    color: #FFFFFF !important;
+}
+
+body.mode-gelap .deskripsi-grafik {
+    color: #CBD5E1 !important;
+}
+
+body.mode-gelap .chart-label {
+    color: #E2E8F0 !important;
+}
+
+body.mode-gelap .chart-track {
+    background: #263B55 !important;
+}
+
+body.mode-gelap .bubble-chart-wrapper {
+    background: rgba(139, 0, 255, 0.09) !important;
+    border-color: rgba(182, 107, 255, 0.35) !important;
+}
+
+body.mode-gelap .heatmap-legend {
+    color: #E2E8F0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .grafik-container,
+    .visualisasi-baru {
+        padding: 16px !important;
+        border-radius: 14px !important;
+    }
+
+    .bubble-chart-wrapper {
+        height: 350px;
+        padding: 12px;
+    }
 }
