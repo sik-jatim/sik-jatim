@@ -1063,10 +1063,7 @@ if (heatmapBencana) {
 
 const bubbleCanvas = document.getElementById("bubbleBencana");
 
-const warnaAngkaBubble = document.body.classList.contains("mode-gelap")
-    ? "#FFEA00"
-    : "#101E2B";
-
+const warnaAngkaBubble = "#FFFFFF";
 if (bubbleCanvas) {
     const dataBubble = hasil
         .filter(wilayah => wilayah.total > 0)
@@ -1086,125 +1083,121 @@ if (bubbleCanvas) {
             };
         });
 
-    window.chartBubbleBencana = new Chart(bubbleCanvas, {
-        type: "bubble",
+    
+window.chartBubbleBencana = new Chart(bubbleCanvas, {
+    type: "bubble",
 
-        data: {
-            datasets: [{
-                label: "Kabupaten/Kota",
-                data: dataBubble,
-                backgroundColor: "rgba(54, 179, 178, 0.65)",
-                borderColor: "#167D8D",
-                borderWidth: 2
-            }]
-        },
+    data: {
+        datasets: [{
+            label: "Kabupaten/Kota",
+            data: dataBubble,
+            backgroundColor: "rgba(54, 179, 178, 0.65)",
+            borderColor: "#167D8D",
+            borderWidth: 2
+        }]
+    },
 
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
 
-            plugins: {
-                legend: {
-                    display: false
-                },
-
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            const item = context.raw;
-
-                            return [
-                                "Wilayah: " + item.nama,
-                                "Jumlah jenis bencana: " + item.x,
-                                "Total kejadian: " +
-                                    item.y.toLocaleString("id-ID")
-                            ];
-                        }
-                    }
-                }
+        plugins: {
+            legend: {
+                display: false
             },
 
-            scales: {
-    x: {
-        display: true,
-                    type: "linear",
-                    position: "bottom",
-                    beginAtZero: true,
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const item = context.raw;
 
-                    title: {
-                        display: true,
-                        text: "SUMBU X — JUMLAH JENIS BENCANA (JENIS)",
-                        color: document.body.classList.contains("mode-gelap")
-                            ? "#5EEAD4"
-                            : "#167D8D",
-                        font: {
-                            size: 14,
-                            weight: "bold"
-                        },
-                        padding: 12
-                    },
-
-                    ticks: {
-                        stepSize: 1,
-                        color: warnaAngkaBubble,
-                        font: {
-                            size: 12,
-                            weight: "bold"
-                        }
-                    },
-
-                    grid: {
-                        color: document.body.classList.contains("mode-gelap")
-                            ? "rgba(255,255,255,0.22)"
-                            : "rgba(35,70,90,0.22)",
-                        lineWidth: 1.2
-                    },
-
-                    border: {
-                        color: "#36B3B2",
-                        width: 1.5
-                    }
-                },
-
-              y: {
-    display: true,
-    type: "linear",
-                    title: {
-                        display: true,
-                        text: "SUMBU Y — TOTAL KEJADIAN BENCANA",
-                        color: document.body.classList.contains("mode-gelap")
-                            ? "#5EEAD4"
-                            : "#167D8D",
-                        font: {
-                            size: 14,
-                            weight: "bold"
-                        },
-                        padding: 12
-                    },
-
-                    ticks: {
-                        color: warnaAngkaBubble,
-                        font: {
-                            size: 12,
-                            weight: "bold"
-                        }
-                    },
-
-                    grid: {
-                        color: document.body.classList.contains("mode-gelap")
-                            ? "rgba(255,255,255,0.22)"
-                            : "rgba(35,70,90,0.22)",
-                        lineWidth: 1.2
-                    },
-
-                    border: {
-                        color: "#36B3B2",
-                        width: 1.5
+                        return [
+                            "Wilayah: " + item.nama,
+                            "Jumlah jenis bencana: " + item.x,
+                            "Total kejadian: " +
+                                item.y.toLocaleString("id-ID")
+                        ];
                     }
                 }
             }
+        },
+
+        scales: {
+            x: {
+                display: true,
+                type: "linear",
+                position: "bottom",
+                beginAtZero: true,
+
+                title: {
+                    display: true,
+                    text: "SUMBU X — JUMLAH JENIS BENCANA (JENIS)",
+                    color: "#009DFF",
+                    font: {
+                        size: 14,
+                        weight: "bold"
+                    },
+                    padding: 12
+                },
+
+                ticks: {
+                    stepSize: 1,
+                    color: "#FFFFFF",
+                    font: {
+                        size: 12,
+                        weight: "bold"
+                    }
+                },
+
+                grid: {
+                    color: "rgba(0, 157, 255, 0.20)",
+                    lineWidth: 1.2
+                },
+
+                border: {
+                    color: "#009DFF",
+                    width: 1.5
+                }
+            },
+
+            y: {
+                display: true,
+                type: "linear",
+
+                title: {
+                    display: true,
+                    text: "SUMBU Y — TOTAL KEJADIAN BENCANA",
+                    color: "#C77DFF",
+                    font: {
+                        size: 14,
+                        weight: "bold"
+                    },
+                    padding: 12
+                },
+
+                ticks: {
+                    color: "#FFFFFF",
+                    font: {
+                        size: 12,
+                        weight: "bold"
+                    }
+                },
+
+                grid: {
+                    color: "rgba(149, 0, 255, 0.20)",
+                    lineWidth: 1.2
+                },
+
+                border: {
+                    color: "#9500FF",
+                    width: 1.5
+                }
+            }
         }
-    });
+    }
+});
+
+
 }
 
             console.log("Data berhasil dimuat:", hasil);
