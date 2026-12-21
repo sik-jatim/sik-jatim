@@ -14538,4 +14538,172 @@ body.mode-gelap #sumber-data > p {
     color: #E5EFFF !important;
     -webkit-text-fill-color: #E5EFFF !important;
 }
+/* ==========================================
+   PENYELARASAN BAGIAN ANALISIS KEBENCANAAN
+========================================== */
 
+#analysis {
+    background: linear-gradient(
+        135deg,
+        #EEF2FF 0%,
+        #F3E8FF 55%,
+        #E0E7FF 100%
+    ) !important;
+}
+
+/* JUDUL ANALISIS */
+#analysis h2 {
+    color: #6D28D9 !important;
+    font-weight: 800 !important;
+}
+
+/* GARIS AKSEN JUDUL */
+#analysis h2::after {
+    background: linear-gradient(
+        90deg,
+        #2563EB,
+        #9333EA,
+        #FF7900
+    ) !important;
+}
+
+/* GARIS AKSEN SAMPING */
+#analysis .section-title::before {
+    background: linear-gradient(
+        180deg,
+        #2563EB,
+        #9333EA,
+        #FF7900
+    ) !important;
+}
+/* ==========================================
+   FINAL FIX - ANALISIS KEBENCANAAN SIK-JATIM
+   TEMA BIRU, UNGU, DAN ORANYE
+========================================== */
+
+/* BACKGROUND BAGIAN ANALISIS */
+body #analysis {
+    background: linear-gradient(
+        135deg,
+        #DCE6FF 0%,
+        #E9D5FF 50%,
+        #DDEBFF 100%
+    ) !important;
+}
+
+/* JUDUL ANALISIS - KONTRAS TINGGI */
+body #analysis h1,
+body #analysis h2,
+body #analysis h3,
+body #analysis .section-title,
+body #analysis .judul-section {
+    color: #4C1D95 !important;
+    font-weight: 900 !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* GARIS BAWAH JUDUL */
+body #analysis h1::after,
+body #analysis h2::after,
+body #analysis .section-title::after {
+    background: linear-gradient(
+        90deg,
+        #2563EB 0%,
+        #9333EA 55%,
+        #FF7900 100%
+    ) !important;
+}
+
+/* AKSEN GARIS SAMPING */
+body #analysis .section-title::before {
+    background: linear-gradient(
+        180deg,
+        #2563EB,
+        #9333EA,
+        #FF7900
+    ) !important;
+}
+
+/* JUDUL KARTU PETA */
+body #analysis .analysis-card h3,
+body #analysis .analysis-card h4 {
+    color: #172554 !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap #analysis {
+    background: linear-gradient(
+        135deg,
+        #111C3A,
+        #281747,
+        #172B50
+    ) !important;
+}
+
+body.mode-gelap #analysis h1,
+body.mode-gelap #analysis h2,
+body.mode-gelap #analysis h3,
+body.mode-gelap #analysis .section-title {
+    color: #FFAA33 !important;
+}
+/* ==========================================
+   FINAL COLOR FIX - JUDUL ANALISIS KEBENCANAAN
+   SIK-JATIM
+========================================== */
+
+/* JUDUL BAGIAN ANALISIS */
+section:has(.analysis-card) h1,
+section:has(.analysis-card) h2,
+section:has(.analysis-card) .section-title {
+    color: #4C1D95 !important;
+    font-weight: 900 !important;
+    opacity: 1 !important;
+    text-shadow: 0 2px 3px rgba(76, 29, 149, 0.12) !important;
+    text-align: center !important;
+}
+
+/* GARIS AKSEN DI BAWAH JUDUL */
+section:has(.analysis-card) h1::after,
+section:has(.analysis-card) h2::after,
+section:has(.analysis-card) .section-title::after {
+    background: linear-gradient(
+        90deg,
+        #2563EB 0%,
+        #9333EA 50%,
+        #FF7900 100%
+    ) !important;
+    height: 4px !important;
+    border-radius: 10px !important;
+}
+
+/* MODE GELAP */
+body.mode-gelap section:has(.analysis-card) h1,
+body.mode-gelap section:has(.analysis-card) h2,
+body.mode-gelap section:has(.analysis-card) .section-title {
+    color: #C4B5FD !important;
+}
+/* ==========================================
+   FORCE COLOR - JUDUL ANALISIS KEBENCANAAN
+========================================== */
+
+body h1,
+body h2,
+body h3 {
+    color: #4C1D95 !important;
+    -webkit-text-fill-color: #4C1D95 !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* AKSEN GARIS JUDUL */
+body h1::after,
+body h2::after,
+body h3::after {
+    background: linear-gradient(
+        90deg,
+        #2563EB,
+        #9333EA,
+        #FF7900
+    ) !important;
+}
