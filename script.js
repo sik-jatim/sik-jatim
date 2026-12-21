@@ -595,18 +595,28 @@ if (chartKomposisi) {
             labels: wilayahKomposisi.map(item => item.nama),
             datasets: jenis.map((item, index) => {
               
+
 const warna = [
     "#2563EB", // Biru utama
     "#FF7900", // Orange vivid
     "#A020F0", // Ungu vivid
     "#38B6FF", // Biru terang
     "#FFAA33", // Orange terang
-    "#C77DFF", // Ungu terang
+    "#9333EA", // Cadangan ungu
     "#0066CC", // Biru tua
     "#E65C00", // Orange tua
     "#7200C9"  // Ungu tua
 ];
 
+// INDIGO BLUE GRADIENT
+const gradienIndigoBlue =
+    chartKomposisi.getContext("2d").createLinearGradient(
+        0, 0, 0, 400
+    );
+
+gradienIndigoBlue.addColorStop(0, "#818CF8");
+gradienIndigoBlue.addColorStop(0.5, "#4F46E5");
+gradienIndigoBlue.addColorStop(1, "#312E81");
                 return {
                     label: item.nama,
                     data: wilayahKomposisi.map(wilayah => {
@@ -617,7 +627,10 @@ const warna = [
 
                         return rincian ? rincian.jumlah : 0;
                     }),
-                    backgroundColor: warna[index % warna.length]
+                    backgroundColor:
+    item.nama.trim().toUpperCase() === "KEBAKARAN HUTAN DAN LAHAN"
+        ? gradienIndigoBlue
+        : warna[index % warna.length]
                 };
             })
         },
