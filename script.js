@@ -1104,9 +1104,9 @@ window.chartBubbleBencana = new Chart(bubbleCanvas, {
         datasets: [{
             label: "Kabupaten/Kota",
             data: dataBubble,
-            backgroundColor: "rgba(54, 179, 178, 0.65)",
-            borderColor: "#167D8D",
-            borderWidth: 2
+            backgroundColor: "rgba(249, 115, 22, 0.70)",
+borderColor: "#C2410C",
+borderWidth: 2
         }]
     },
 
